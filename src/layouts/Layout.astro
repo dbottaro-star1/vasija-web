@@ -66,6 +66,8 @@ const copyright = `© ${new Date().getFullYear()} ${APP.publisher}, ${APP.publis
     <JsonLd data={graph} />
   </head>
   <body>
+    {/* Cloudflare's email obfuscation turns addresses into "[email protected]" without JavaScript; store reviewers read these pages without it. */}
+    <Fragment set:html="<!--email_off-->" />
     <a class="k-salto" href="#main">
       Saltar al contenido
     </a>
@@ -133,6 +135,7 @@ const copyright = `© ${new Date().getFullYear()} ${APP.publisher}, ${APP.publis
         </div>
       </div>
     </footer>
+    <Fragment set:html="<!--email_on-->" />
 
     <script>
       import { initVasija } from '../scripts/init';
