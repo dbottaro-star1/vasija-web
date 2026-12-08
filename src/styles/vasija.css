@@ -705,14 +705,6 @@ main:has(> .banda:last-child) + .k-pie {
   margin-top: 10px;
 }
 
-/* A gap someone still has to fill in, visible on the page until they do: [región a confirmar]. */
-.k-pendiente {
-  padding: 1px 4px;
-  border-radius: 3px;
-  background: var(--k-postit);
-  color: var(--k-postit-tinta);
-}
-
 .k-tarjeta {
   background: var(--k-papel-claro);
   border: 1px solid rgba(30, 37, 48, 0.08);

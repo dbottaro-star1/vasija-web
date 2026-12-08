@@ -62,9 +62,9 @@ const mail = `mailto:${APP.email}`;
 
       <p>
         <strong>Dónde se guardan.</strong> En los servidores de Supabase (base de datos, cuentas y archivos), ubicados
-        en <mark class="k-pendiente">[región a confirmar]</mark>. Los mails con el código para entrar se envían con
-        Resend. Estos proveedores procesan los datos por cuenta nuestra y solo para prestar el servicio. Los datos
-        viajan cifrados entre tu teléfono y los servidores.
+        fuera de Uruguay. Los mails con el código para entrar se envían con Resend. Estos proveedores procesan los datos
+        por cuenta nuestra y solo para prestar el servicio. Los datos viajan cifrados entre tu teléfono y los
+        servidores.
       </p>
 
       <p>
@@ -87,8 +87,11 @@ const mail = `mailto:${APP.email}`;
       </p>
 
       <p>
-        <strong>La lista de espera de la web.</strong> Si te anotaste en vasija.app, guardamos tu mail solo para
-        avisarte cuando salga la app. Podés pedir que lo borremos escribiendo a <a href={mail}>hola@vasija.app</a>.
+        <strong>La lista de espera de la web.</strong> Si te anotaste en vasija.app, guardamos lo que pusiste en el
+        formulario (tu nombre, tu mail y tu respuesta a la pregunta), de qué sitio llegaste y la fecha. Lo usamos solo
+        para mandarte el mail de confirmación y avisarte cuando salga la app. Se guarda en Cloudflare, donde está
+        alojada la web, y el mail sale por Resend. Podés pedir que lo borremos escribiendo a{' '}
+        <a href={mail}>hola@vasija.app</a>.
       </p>
 
       <p>
