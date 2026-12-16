@@ -83,6 +83,19 @@ const { grande = false, class: clase } = Astro.props;
     margin-block: calc(var(--badge-h) * -29 / 192);
   }
 
+  /* Phones: both badges side by side and centered, like the rest of the page there. */
+  @media (max-width: 760px) {
+    .tiendas {
+      --badge-h: 42px;
+      justify-content: center;
+      gap: 10px 12px;
+    }
+
+    .tiendas-grande {
+      --badge-h: 44px;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .tiendas a {
       transition: none;
