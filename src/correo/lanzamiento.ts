@@ -1,6 +1,7 @@
 /**
- * The launch email for the waitlist ("Vasija ya está en las tiendas"), sent once by functions/api/lanzamiento.ts
- * through Resend. Same look as the confirmation email (src/correo/confirmacion.ts): paper, ink, the Tikún mark and
+ * The launch email for the waitlist ("Vasija ya está en las tiendas"), sent once on 16 Dec 2026 to the 46 people on the
+ * list through Resend, by a one-off function (functions/api/lanzamiento.ts, removed after the send; see git history).
+ * The table avisos_lanzamiento in D1 records who got it. Same look as the confirmation email (src/correo/confirmacion.ts): paper, ink, the Tikún mark and
  * yellow buttons. Gmail does not show SVG, so the store links are buttons, not badges.
  */
 
