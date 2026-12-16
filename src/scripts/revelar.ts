@@ -36,18 +36,18 @@ export function initRevelar(): void {
 
 /**
  * The sticky call to action on phones (`[data-barra]`): it shows once the hero's buttons scroll away and hides again
- * while the waitlist is on screen.
+ * while the download section is on screen.
  */
 export function initBarra(): void {
   const barra = document.querySelector<HTMLElement>('[data-barra]');
   const heroCta = document.querySelector('[data-hero-cta]');
-  const lista = document.querySelector('#lista');
-  if (!barra || !heroCta || !lista || !('IntersectionObserver' in window)) return;
+  const descarga = document.querySelector('#descargar');
+  if (!barra || !heroCta || !descarga || !('IntersectionObserver' in window)) return;
 
   let heroVisible = true;
-  let listaVisible = false;
+  let descargaVisible = false;
   const actualizar = () => {
-    const mostrar = !heroVisible && !listaVisible;
+    const mostrar = !heroVisible && !descargaVisible;
     barra.classList.toggle('k-mostrar', mostrar);
     barra.inert = !mostrar;
   };
@@ -57,7 +57,7 @@ export function initBarra(): void {
     actualizar();
   }).observe(heroCta);
   new IntersectionObserver(([entry]) => {
-    listaVisible = entry.isIntersecting;
+    descargaVisible = entry.isIntersecting;
     actualizar();
-  }).observe(lista);
+  }).observe(descarga);
 }

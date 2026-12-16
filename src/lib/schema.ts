@@ -1,5 +1,5 @@
 /** JSON-LD for the site: the website, its publisher and the breadcrumb of each page. */
-import { APP } from '../vasija';
+import { APP, TIENDAS } from '../vasija';
 import { PROD_ORIGIN, PUBLISHER } from './site';
 import { canonicalUrl } from './url';
 
@@ -44,6 +44,10 @@ export function sitewideSchema(): JsonLdNode {
         operatingSystem: 'iOS, Android',
         applicationCategory: 'LifestyleApplication',
         inLanguage: 'es',
+        installUrl: TIENDAS.ios.url,
+        downloadUrl: [TIENDAS.ios.url, TIENDAS.android.url],
+        sameAs: [TIENDAS.ios.url, TIENDAS.android.url],
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         publisher: { '@id': PUBLISHER_ID },
       },
     ],

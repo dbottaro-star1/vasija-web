@@ -1,0 +1,94 @@
+---
+/**
+ * The two official store badges, side by side. Apple and Google ask that their badges are not altered and that the
+ * Google Play badge is not smaller than the others, so both are shown at the same visible height (--badge-h).
+ * Google's PNG carries 29px of transparent margin above and below a 192px badge; the negative margins remove it.
+ */
+import { TIENDAS } from '../vasija';
+
+interface Props {
+  grande?: boolean;
+  class?: string;
+}
+
+const { grande = false, class: clase } = Astro.props;
+---
+
+<ul class:list={['tiendas', { 'tiendas-grande': grande }, clase]} aria-label="Descargá la app">
+  <li>
+    <a href={TIENDAS.ios.url} rel="noopener">
+      <img class="tienda-ios" src={TIENDAS.ios.badge} alt={TIENDAS.ios.alt} width="120" height="40" />
+    </a>
+  </li>
+  <li>
+    <a href={TIENDAS.android.url} rel="noopener">
+      <img
+        class="tienda-android"
+        src={TIENDAS.android.badge}
+        alt={TIENDAS.android.alt}
+        width="646"
+        height="250"
+        loading="eager"
+      />
+    </a>
+  </li>
+</ul>
+
+<style>
+  .tiendas {
+    --badge-h: 46px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tiendas-grande {
+    --badge-h: 54px;
+  }
+
+  .tiendas li {
+    display: flex;
+    margin: 0;
+  }
+
+  .tiendas a {
+    display: flex;
+    border-radius: 9px;
+    transition: transform 0.2s ease;
+  }
+
+  .tiendas a:hover {
+    transform: translateY(-2px);
+  }
+
+  .tiendas a:focus-visible {
+    outline: 2px solid var(--k-tinta, #2f4560);
+    outline-offset: 3px;
+  }
+
+  .tienda-ios {
+    display: block;
+    height: var(--badge-h);
+    width: auto;
+  }
+
+  .tienda-android {
+    display: block;
+    height: calc(var(--badge-h) * 250 / 192);
+    width: auto;
+    margin-block: calc(var(--badge-h) * -29 / 192);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tiendas a {
+      transition: none;
+    }
+    .tiendas a:hover {
+      transform: none;
+    }
+  }
+</style>

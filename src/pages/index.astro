@@ -5,17 +5,19 @@ import fotoCuaderno from '../assets/cuaderno.jpg';
 import fotoCuenco from '../assets/cuenco.jpg';
 import fotoEscribir from '../assets/escribir-ventana.jpg';
 import Arbol from '../components/Arbol.astro';
-import ListaDeEspera from '../components/ListaDeEspera.astro';
 import LogoVasija from '../components/LogoVasija.astro';
 import Telefono from '../components/Telefono.astro';
+import Tiendas from '../components/Tiendas.astro';
 import VasijaProgreso from '../components/VasijaProgreso.astro';
 import Layout from '../layouts/Layout.astro';
+import QRCode from 'qrcode';
 import {
   APP,
   COMUNIDAD_WHATSAPP,
   DAAT,
   ENERGIAS,
   PATHS,
+  LINK_APP,
   PACK_KEVIN,
   TESTIMONIOS,
   VOZ_DE_KEVIN,
@@ -141,10 +143,18 @@ const preguntas = [
     a: 'Solo vos. Tus respuestas y tu diario se guardan en tu cuenta y nunca se mandan a herramientas de análisis. Podés borrar tu cuenta y todo lo que escribiste desde la app.',
   },
   {
-    q: '¿Cuándo sale y para qué teléfonos?',
-    a: 'Sale para iPhone y Android, en las tiendas como “Vasija: crecimiento personal”. Estamos en las últimas pruebas: anotate en la lista de espera y te avisamos el día que salga.',
+    q: '¿Dónde la descargo?',
+    a: 'Está en el App Store para iPhone y en Google Play para Android, como “Vasija: crecimiento personal”. Es gratis.',
   },
 ];
+
+// QR to the short link: a phone that scans it lands on its own store (functions/app/index.ts).
+const qrApp = await QRCode.toString(`https://vasija.app${LINK_APP}`, {
+  type: 'svg',
+  margin: 0,
+  errorCorrectionLevel: 'M',
+  color: { dark: '#2f4560', light: '#00000000' },
+});
 
 // Example radar: where someone starts and where they end the first walk through the tree.
 const RADAR_INICIAL = [6, 4, 5, 7, 3, 5, 4, 6, 5, 3];
@@ -165,8 +175,8 @@ const etiquetas = ENERGIAS.map((e, i) => {
 ---
 
 <Layout title={title} description={description} nav={nav}>
-  <a slot="cta" class="k-boton k-boton-chico" href="#lista">
-    Lista de espera
+  <a slot="cta" class="k-boton k-boton-chico" href="#descargar">
+    Descargar
   </a>
 
   <section class="banda banda-gris banda-hero">
@@ -174,9 +184,9 @@ const etiquetas = ENERGIAS.map((e, i) => {
       <div class="hero-texto">
         <p class="k-etiqueta hero-kicker">
           <span class="pastilla">
-            <span class="pastilla-punto" aria-hidden="true"></span>Muy pronto
+            <span class="pastilla-punto" aria-hidden="true"></span>Ya disponible
           </span>{' '}
-          App para iPhone y Android
+          App gratis para iPhone y Android
         </p>
         <h1>
           Un cuaderno para <mark class="k-resalte">hacer</mark>, no para leer.
@@ -187,14 +197,12 @@ const etiquetas = ENERGIAS.map((e, i) => {
           compromiso. A medida que respondés, tu Árbol se pinta.
         </p>
         <div class="hero-acciones" data-hero-cta>
-          <a class="k-boton" href="#lista">
-            Sumarme a la lista{' '}
+          <Tiendas grande />
+          <a class="hero-como" href="#como-funciona">
+            Ver cómo funciona{' '}
             <span class="k-flecha" aria-hidden="true">
-              →
+              ↓
             </span>
-          </a>
-          <a class="k-boton k-boton-secundario" href="#como-funciona">
-            Ver cómo funciona
           </a>
         </div>
         <ul class="hero-sellos">
@@ -296,8 +304,8 @@ const etiquetas = ENERGIAS.map((e, i) => {
 
       <div class="k-llamado" data-revelar>
         <p class="k-llamado-texto">¿Querés ver tu Árbol pintarse?</p>
-        <a class="k-boton" href="#lista">
-          Quiero probarla{' '}
+        <a class="k-boton" href="#descargar">
+          Descargala{' '}
           <span class="k-flecha" aria-hidden="true">
             →
           </span>
@@ -368,8 +376,8 @@ const etiquetas = ENERGIAS.map((e, i) => {
       </p>
       <div class="k-llamado" data-revelar>
         <p class="k-llamado-texto">Se empieza por los cimientos: Maljut.</p>
-        <a class="k-boton" href="#lista">
-          Guardame un lugar{' '}
+        <a class="k-boton" href="#descargar">
+          Empezá ahora{' '}
           <span class="k-flecha" aria-hidden="true">
             →
           </span>
@@ -440,8 +448,8 @@ const etiquetas = ENERGIAS.map((e, i) => {
       </ul>
       <div class="k-llamado" data-revelar>
         <p class="k-llamado-texto">Gratis, a tu ritmo y sin culpa.</p>
-        <a class="k-boton" href="#lista">
-          Anotarme gratis{' '}
+        <a class="k-boton" href="#descargar">
+          Descargala gratis{' '}
           <span class="k-flecha" aria-hidden="true">
             →
           </span>
@@ -469,7 +477,7 @@ const etiquetas = ENERGIAS.map((e, i) => {
           ))}
         </ul>
         <div class="k-llamado">
-          <a class="k-boton" href="#lista">
+          <a class="k-boton" href="#descargar">
             Quiero el cuaderno vivo{' '}
             <span class="k-flecha" aria-hidden="true">
               →
@@ -540,35 +548,34 @@ const etiquetas = ENERGIAS.map((e, i) => {
     </section>
   )}
 
-  <section class="banda banda-pizarra" id="lista" aria-labelledby="lista-h">
+  <section class="banda banda-pizarra" id="descargar" aria-labelledby="descargar-h">
     <div class="k-envoltura">
       <div class="lista-in">
         <div class="lista-texto">
-          <p class="k-etiqueta">Lista de espera</p>
-          <h2 id="lista-h">
-            Enterate <mark class="k-resalte">primero</mark>.
+          <p class="k-etiqueta">Ya está en las tiendas</p>
+          <h2 id="descargar-h">
+            Empezá <mark class="k-resalte">hoy</mark>.
           </h2>
-          <p>
-            La app está en las últimas pruebas para iPhone y Android. Dejanos tu correo y te avisamos el día que “
-            {APP.storeName}” esté en las tiendas.
-          </p>
-          <ul class="lista-tiendas" aria-label="Sale para">
-            <li>
-              <span class="lista-tienda-n">iPhone</span> App Store, muy pronto
-            </li>
-            <li>
-              <span class="lista-tienda-n">Android</span> Google Play, muy pronto
-            </li>
-          </ul>
-          <p class="k-mano lista-mano">sin spam, prometido</p>
+          <p>“{APP.storeName}” ya está en el App Store y en Google Play. Es gratis y no tiene publicidad.</p>
+          <Tiendas grande class="descargar-tiendas" />
+          <p class="k-mano lista-mano">gratis, a tu ritmo</p>
           <div class="comunidad">
-            <p>Mientras tanto, sumate a la comunidad de {APP.name} en WhatsApp.</p>
+            <p>Y sumate a la comunidad de {APP.name} en WhatsApp.</p>
             <a class="k-boton k-boton-secundario" href={COMUNIDAD_WHATSAPP} target="_blank" rel="noopener noreferrer">
               Sumate a la comunidad{' '}
               <span class="k-flecha" aria-hidden="true">
                 ↗
               </span>
             </a>
+          </div>
+        </div>
+        <div class="descargar-lado">
+          <div class="k-tarjeta lista-tarjeta qr-tarjeta">
+            <div class="qr" set:html={qrApp} aria-hidden="true" />
+            <div class="qr-texto">
+              <p class="qr-titulo">¿La estás viendo en la compu?</p>
+              <p>Apuntá la cámara del teléfono al código y te lleva directo a tu tienda.</p>
+            </div>
           </div>
           <div class="lista-foto">
             <Image
@@ -579,9 +586,6 @@ const etiquetas = ENERGIAS.map((e, i) => {
               loading="lazy"
             />
           </div>
-        </div>
-        <div class="k-tarjeta lista-tarjeta">
-          <ListaDeEspera />
         </div>
       </div>
     </div>
@@ -664,7 +668,7 @@ const etiquetas = ENERGIAS.map((e, i) => {
       <LogoVasija size={64} tono="oscuro" />
       <h2 id="final-h">Tu Árbol te espera.</h2>
       <p>Empezá por los cimientos. Lo demás se va pintando.</p>
-      <a class="k-boton" href="#lista">
+      <a class="k-boton" href="#descargar">
         Quiero empezar{' '}
         <span class="k-flecha" aria-hidden="true">
           →
@@ -676,8 +680,8 @@ const etiquetas = ENERGIAS.map((e, i) => {
   <VasijaProgreso />
 
   <div class="k-barra" data-barra>
-    <a class="k-boton" href="#lista">
-      Avisame cuando salga{' '}
+    <a class="k-boton" href={LINK_APP}>
+      Descargá la app{' '}
       <span class="k-flecha" aria-hidden="true">
         →
       </span>
@@ -735,7 +739,49 @@ const etiquetas = ENERGIAS.map((e, i) => {
   .hero-acciones {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    align-items: center;
+    gap: 16px 24px;
+  }
+
+  .hero-como {
+    font-weight: 500;
+    color: var(--k-tinta);
+    text-underline-offset: 4px;
+  }
+
+  /* Download band: the QR card for people on a computer, and the photo under it. */
+  .descargar-lado {
+    display: grid;
+    gap: 24px;
+  }
+
+  .qr-tarjeta {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 22px;
+    align-items: center;
+  }
+
+  .qr :global(svg) {
+    display: block;
+    width: 132px;
+    height: 132px;
+  }
+
+  .qr-titulo {
+    font: 500 1.375rem/1.2 var(--k-serif);
+    margin-bottom: 6px;
+  }
+
+  .qr-texto p:not(.qr-titulo) {
+    color: var(--k-tinta-secundaria);
+  }
+
+  /* A phone already is the phone: no QR there. */
+  @media (max-width: 860px), (hover: none) {
+    .qr-tarjeta {
+      display: none;
+    }
   }
 
   .hero-sellos {
@@ -1741,33 +1787,6 @@ const etiquetas = ENERGIAS.map((e, i) => {
     color: var(--k-tinta-secundaria);
   }
 
-  .lista-tiendas {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .lista-tiendas li {
-    display: grid;
-    gap: 4px;
-    padding: 12px 18px;
-    border: 1px solid rgba(240, 240, 238, 0.3);
-    border-radius: 10px;
-    font: 400 0.6875rem/1.2 var(--k-mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(240, 240, 238, 0.75);
-  }
-
-  .lista-tienda-n {
-    font: 500 1.25rem/1 var(--k-serif);
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--k-papel);
-  }
-
   .cierre {
     position: relative;
     overflow: hidden;
@@ -1962,7 +1981,7 @@ const etiquetas = ENERGIAS.map((e, i) => {
     transition: translate 0.6s var(--k-ease);
   }
 
-  /* "Muy pronto": a small dot, still. */
+  /* "Ya disponible": a small dot, still. */
   .pastilla {
     gap: 8px;
   }
@@ -2210,7 +2229,7 @@ const etiquetas = ENERGIAS.map((e, i) => {
     .hero-acciones,
     .hero-sellos,
     .estados-lista,
-    .lista-tiendas,
+    .descargar-tiendas,
     .k-llamado {
       justify-content: center;
     }

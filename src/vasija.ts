@@ -2,8 +2,8 @@
  * Vasija, a personal growth app inspired by the Kabbalah (iOS and Android), published by delbueno SAS with the
  * method of Kevin Jakter. Positioning since 26 Nov 2026, after Kevin's feedback: personal growth first, the
  * Kabbalah as inspiration, no religious tone (no "Dios", "Creador", "mística" or "judaísmo" anywhere).
- * The site lives at https://vasija.app: a landing with the waitlist, and the privacy, support and account deletion
- * pages that the App Store and Google Play ask for. Spanish only (Rioplatense, "vos"), like the app.
+ * The site lives at https://vasija.app: a landing that sends people to the App Store and Google Play (the app is out
+ * since 16 Dec 2026), and the privacy, support and account deletion pages the stores ask for. Spanish only (Rioplatense, "vos"), like the app.
  *
  * Name agreed with Kevin on 12 Nov 2026. Brand: the "Tikún" mark with the full name on the web and social media
  * (src/components/LogoVasija.astro), the "Recibir" mark as the app icon and favicon.
@@ -26,6 +26,30 @@ export const APP = {
   /** Date shown on the legal pages. Update it whenever their content changes. */
   legalUpdated: '26 de noviembre de 2026',
 } as const;
+
+/**
+ * Where to download the app. The badges are the official ones (Apple's "Descárgalo en el App Store" in es-MX and
+ * Google's "Disponible en Google Play" in es-419); functions/tiendas/[badge].ts serves them from vasija.app.
+ * `/app` (functions/app/index.ts) is the short link for social media and QR codes: it sends each phone to its store.
+ */
+export const TIENDAS = {
+  ios: {
+    nombre: 'App Store',
+    url: 'https://apps.apple.com/app/vasija-crecimiento-personal/id6842563881',
+    appId: '6842563881',
+    badge: '/tiendas/app-store.svg',
+    alt: 'Descargalo en el App Store',
+  },
+  android: {
+    nombre: 'Google Play',
+    url: 'https://play.google.com/store/apps/details?id=app.vasija',
+    badge: '/tiendas/google-play.png',
+    alt: 'Disponible en Google Play',
+  },
+} as const;
+
+/** Short link that opens the right store on each phone (and the download section on a computer). */
+export const LINK_APP = '/app/';
 
 export const PATHS = {
   home: '/',

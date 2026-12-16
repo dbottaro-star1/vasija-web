@@ -3,14 +3,16 @@
 Sitio de **Vasija - Crecimiento personal inspirado en la Kabbalah**, la app de delbueno SAS con el método y los textos
 de Kevin Jakter. Astro estático en Cloudflare Pages, en español rioplatense.
 
-| Ruta              | Qué es                                                                               |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| `/`               | Landing con la lista de espera                                                       |
-| `/privacidad/`    | Política de privacidad (la piden App Store y Google Play)                            |
-| `/soporte/`       | Soporte (URL de soporte de las tiendas)                                              |
-| `/borrar-cuenta/` | Cómo borrar la cuenta (la pide Google Play)                                          |
-| `/og.png`         | Tarjeta para redes, generada en el build (`src/og.ts`)                               |
-| `/api/lista`      | Función que guarda a quien se anota en la lista de espera (`functions/api/lista.ts`) |
+| Ruta              | Qué es                                                                                                |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `/`               | Landing: lleva a descargar la app en App Store y Google Play                                          |
+| `/privacidad/`    | Política de privacidad (la piden App Store y Google Play)                                             |
+| `/soporte/`       | Soporte (URL de soporte de las tiendas)                                                               |
+| `/borrar-cuenta/` | Cómo borrar la cuenta (la pide Google Play)                                                           |
+| `/og.png`         | Tarjeta para redes, generada en el build (`src/og.ts`)                                                |
+| `/app/`           | Link corto para redes y QR: abre la tienda de cada teléfono (`functions/app/index.ts`)                |
+| `/tiendas/*`      | Badges oficiales de las tiendas, servidos desde vasija.app (`functions/tiendas/`)                     |
+| `/api/lista`      | Lista de espera de antes del lanzamiento (`functions/api/lista.ts`); la web ya no tiene el formulario |
 
 ## Comandos
 

@@ -19,8 +19,8 @@
     "verify": "npm run format:check && npm run check && npm run build && npm run lint:copy && npm run check:csp && npm run check:seo"
   },
   "dependencies": {
-    "astro": "^7.4.1",
-    "@astrojs/sitemap": "^3.7.4"
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.4.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.11",
@@ -29,8 +29,10 @@
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/nanum-pen-script": "^5.3.0",
     "@resvg/resvg-js": "2.6.2",
+    "@types/qrcode": "^1.5.6",
     "prettier": "3.9.10",
     "prettier-plugin-astro": "1.1.1",
+    "qrcode": "^1.5.4",
     "satori": "0.63.0",
     "sharp": "0.35.5",
     "typescript": "^6.0.3"
