@@ -11,11 +11,11 @@
 
 export const ASUNTO = 'Ya estás en la lista de Vasija';
 
-const COMUNIDAD = 'https://chat.whatsapp.com/KS7CNwaLXyuHm5c99BJYGV';
-const NOMBRE = 'Vasija';
-const BAJADA = 'Crecimiento personal inspirado en la Kabbalah';
+export const COMUNIDAD = 'https://chat.whatsapp.com/KS7CNwaLXyuHm5c99BJYGV';
+export const NOMBRE = 'Vasija';
+export const BAJADA = 'Crecimiento personal inspirado en la Kabbalah';
 
-const C = {
+export const C = {
   papel: '#F0F0EE',
   tinta: '#1E2530',
   cuerpo: '#2E3540',
@@ -24,10 +24,10 @@ const C = {
   borde: '#D9D9D5',
   sol: '#F4DC63',
 };
-const SERIF = "'EB Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif";
-const MONO = "'IBM Plex Mono', 'SFMono-Regular', Menlo, 'Courier New', monospace";
+export const SERIF = "'EB Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif";
+export const MONO = "'IBM Plex Mono', 'SFMono-Regular', Menlo, 'Courier New', monospace";
 
-const escapar = (s: string) =>
+export const escapar = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /**
