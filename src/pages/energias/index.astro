@@ -1,0 +1,36 @@
+---
+/** The ten energies, from the bottom up, each with its question. */
+import '../../styles/casa.css';
+import CabezaCasa from '../../components/casa/CabezaCasa.astro';
+import { DIEZ } from '../../datos/arbol';
+import Layout from '../../layouts/Layout.astro';
+import { url } from '../../lib/url';
+import { DAAT, PATHS } from '../../vasija';
+
+const title = 'Las diez energías del Árbol de la Vida';
+const description =
+  'De Maljut a Keter: qué trabaja cada energía del Árbol de la Vida, qué pregunta te hace y cómo se siente cuando falta, sobra o está en equilibrio.';
+---
+
+<Layout title={title} description={description} trail={[{ name: 'Las diez energías', path: PATHS.energias }]} casa>
+  <div class="c-papel">
+    <CabezaCasa />
+    <div class="c-ancho c-indice">
+      <h1 class="c-titulo">Diez energías, de abajo hacia arriba.</h1>
+      <ol>
+        {DIEZ.map((e) => (
+          <li>
+            <a href={url(`${PATHS.energias}${e.id}/`)}>
+              <span class="c-indice-nombre">{e.nombre}</span>
+              <span>{e.subtitulo}</span>
+              <span class="c-indice-pregunta">{e.pregunta}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="c-parrafo">
+        {DAAT.nombre} no se trabaja: es el hilo que une todo. Te espera en la app, con una sola pregunta.
+      </p>
+    </div>
+  </div>
+</Layout>

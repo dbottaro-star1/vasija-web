@@ -1,0 +1,392 @@
+[
+  {
+    "id": "maljut",
+    "pregunta": "¿Sos libre en el mundo material, o la materia te controla?",
+    "subtitulo": "Lo material",
+    "concepto": [
+      "Maljut es la energía de lo concreto: el cuerpo, el dinero, la casa, el trabajo, lo que se toca. Es la dimensión donde todo lo demás aterriza.",
+      "Estar bien en Maljut no es tener mucho ni poco. Es tener resuelto lo que necesitás, y disfrutarlo sin que te controle."
+    ],
+    "apertura": "¿Qué estoy manifestando hoy en lo material, y desde qué lugar?",
+    "estados": {
+      "falta": "Desprecio lo material, hago como que “no importa”, me desconecto del cuerpo y de lo concreto.",
+      "equilibrio": "Tengo lo necesario resuelto, sigo creciendo, y soy feliz con lo que tengo, sin que la materia me controle o me obsesione.",
+      "exceso": "Vivo demasiado apegado a lo material. Ambición sin límites y sin consciencia, o creer que lo único real es lo que se toca."
+    },
+    "ejercicio": "Qué me controla y me obsesiona",
+    "audio": "5:04",
+    "lectura": {
+      "exceso": "lo material te controla",
+      "falta": "descuidás lo material"
+    },
+    "test": {
+      "situacion": "Llega una plata que no esperabas.",
+      "pregunta": "¿Qué hacés con ella?",
+      "opciones": [
+        {
+          "texto": "Se me va rápido y ni sé en qué.",
+          "hacia": "falta"
+        },
+        {
+          "texto": "Guardo una parte y uso otra en algo que disfruto.",
+          "hacia": "equilibrio"
+        },
+        {
+          "texto": "La guardo toda y me cuesta tocarla.",
+          "hacia": "exceso"
+        }
+      ]
+    }
+  },
+  {
+    "id": "yesod",
+    "pregunta": "¿Cuánto te afecta lo que los demás piensan de vos?",
+    "subtitulo": "Los vínculos",
+    "concepto": [
+      "Yesod es la energía del vínculo: cómo te conectás con los otros y, sobre todo, cuánto te mueve su mirada. La crítica y el halago.",
+      "Estar bien en Yesod es poder aprender de todas tus relaciones sin depender de ellas. Es estar contento con quién sos, de modo que ni la crítica te derrumbe ni el elogio te infle. Saber que toda persona tiene algo para enseñarte, sin necesitar que todas te aprueben."
+    ],
+    "apertura": "¿Dónde busco aprobación, y qué me cuesta esa búsqueda?",
+    "estados": {
+      "falta": "Me recluyo, no me dejo tocar por nadie, y así tampoco aprendo de nadie.",
+      "equilibrio": "Me vinculo desde lo que soy, aprendo de cada encuentro, y ni la crítica ni el halago me sacan de eje.",
+      "exceso": "Vivo demasiado hacia afuera, buscando reconocimiento; muestro una versión de mí distinta a la real para caer bien."
+    },
+    "ejercicio": "La máscara",
+    "audio": "7:43",
+    "lectura": {
+      "exceso": "dependés de lo que opinan",
+      "falta": "te alejás de los demás"
+    },
+    "test": {
+      "situacion": "Te invitan a una reunión con gente que no conocés.",
+      "pregunta": "¿Qué hacés?",
+      "opciones": [
+        {
+          "texto": "Pongo una excusa y me quedo en casa.",
+          "hacia": "falta"
+        },
+        {
+          "texto": "Voy, pero me la paso pendiente de qué piensan de mí.",
+          "hacia": "exceso"
+        },
+        {
+          "texto": "Voy y veo con quién me conecto.",
+          "hacia": "equilibrio"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hod",
+    "pregunta": "¿Podés decir lo que pensás y lo que sentís?",
+    "subtitulo": "La palabra",
+    "concepto": [
+      "Hod es la energía de la humildad y de la palabra: poder poner en palabras lo que te pasa por adentro, y hacerlo de una forma que los demás entiendan.",
+      "Estar bien en Hod es tener “el don de la palabra”: expresarte con claridad y desde la humildad (humildad no quiere decir no saber expresar tu esencia, todo lo contrario: expresarla de forma concreta y adecuada). Es también saber escuchar, no hablar de más, y no hablar mal de otros, porque cada palabra que decís co-crea la realidad en la que vivís."
+    ],
+    "apertura": "¿Cómo uso mi palabra, conmigo y con los demás?",
+    "estados": {
+      "falta": "No logro decir lo que pienso o siento; me guardo cosas que debería decir; no me hago entender.",
+      "equilibrio": "Digo lo que pienso y siento con claridad, escucho, y cuido lo que sale de mi boca.",
+      "exceso": "Hablo de más, no dejo espacio para escuchar, o suelo hablar mal de otros."
+    },
+    "ejercicio": "Un día limpio",
+    "audio": "3:03",
+    "lectura": {
+      "exceso": "hablás de más",
+      "falta": "te callás"
+    },
+    "test": {
+      "situacion": "Algo de alguien cercano te molestó.",
+      "pregunta": "¿Qué hacés?",
+      "opciones": [
+        {
+          "texto": "Se lo digo en caliente, y a veces de más.",
+          "hacia": "exceso"
+        },
+        {
+          "texto": "No digo nada y se me va acumulando.",
+          "hacia": "falta"
+        },
+        {
+          "texto": "Espero un momento y se lo digo claro.",
+          "hacia": "equilibrio"
+        }
+      ]
+    }
+  },
+  {
+    "id": "netzaj",
+    "pregunta": "¿Estás enamorado de tu vida?",
+    "subtitulo": "La pasión",
+    "concepto": [
+      "Netzaj es la energía de la pasión y el disfrute: el placer cotidiano, el entusiasmo, la expresión (el arte, la música, lo que te enciende).",
+      "Estar bien en Netzaj es estar apasionado y enamorado de la vida misma, más allá de los desafíos. Es darte los placeres simples, una buena cena, algo que te guste, un rato de disfrute, sin que la pasión te maneje ni caer en perseguir el placer todo el tiempo como propósito único de tu vida."
+    ],
+    "apertura": "¿Dónde late hoy mi pasión, y hace cuánto no la escucho?",
+    "estados": {
+      "falta": "Apatía, todo calculado, sin pasión ni disfrute; no me doy los placeres simples.",
+      "equilibrio": "Me apasiono y me doy gustos, tengo algunas expresiones que me encienden, sin caer en el exceso.",
+      "exceso": "Vivo detrás del placer y del impulso; decido todo desde la pasión, sin freno."
+    },
+    "ejercicio": "Lo que me enciende",
+    "audio": "6:13",
+    "lectura": {
+      "exceso": "te desbordás",
+      "falta": "te faltan ganas"
+    },
+    "test": {
+      "situacion": "Tenés una tarde libre, sin obligaciones.",
+      "pregunta": "¿Qué suele pasar?",
+      "opciones": [
+        {
+          "texto": "No sé qué hacer y se me pasa sin ganas de nada.",
+          "hacia": "falta"
+        },
+        {
+          "texto": "Arranco mil cosas y no termino ninguna.",
+          "hacia": "exceso"
+        },
+        {
+          "texto": "Hago algo que me gusta y lo disfruto.",
+          "hacia": "equilibrio"
+        }
+      ]
+    }
+  },
+  {
+    "id": "jesed",
+    "pregunta": "¿Sabés darte a vos antes de dar a los demás?",
+    "subtitulo": "El dar",
+    "concepto": [
+      "Jesed es la energía del dar, del amor, de la generosidad, de la expansión.",
+      "Estar bien en Jesed empieza por saber amarte, cuidarte y nutrirte a vos mismo. Desde ahí, dar a los demás de forma genuina y sostenida. El desequilibrio aparece cuando das tanto que te quedás sin nada, o cuando solo te das a vos y no llegás al otro."
+    ],
+    "apertura": "¿Dónde doy de más? ¿Dónde me cuesta darme a mí?",
+    "estados": {
+      "falta": "Solo me doy a mí, me cuesta dar al otro.",
+      "equilibrio": "Me cuido y me nutro, y desde ahí doy al otro de forma genuina y sin vaciarme.",
+      "exceso": "Doy tanto a los demás que me vacío; digo que sí a todo; me expando más de lo que puedo sostener."
+    },
+    "ejercicio": "La doble balanza",
+    "audio": "5:41",
+    "lectura": {
+      "exceso": "das de más",
+      "falta": "te cuesta dar"
+    },
+    "test": {
+      "situacion": "Se acerca el cumpleaños de alguien que querés.",
+      "pregunta": "¿Qué suele pasar?",
+      "opciones": [
+        {
+          "texto": "Se me pasa, o lo saludo por compromiso.",
+          "hacia": "falta"
+        },
+        {
+          "texto": "Le doy algo que nace de verdad, a mi medida.",
+          "hacia": "equilibrio"
+        },
+        {
+          "texto": "Me desvivo con el regalo y después me pesa.",
+          "hacia": "exceso"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gevura",
+    "pregunta": "¿Sabés poner límites?",
+    "subtitulo": "Los límites",
+    "concepto": [
+      "Gevurá es la energía del límite, la fortaleza, la disciplina y el foco. Es la contracara de Jesed: donde Jesed expande, Gevurá contiene.",
+      "Estar bien en Gevurá es tener la fuerza para hacer lo que te hace bien aunque cueste, saber decir que no cuando corresponde, y enfocarte en lo que importa. Ni disciplina de más (rigidez, exigencia, enojo), ni de menos (no poner nunca un límite)."
+    ],
+    "apertura": "¿Dónde necesito poner un límite que no estoy poniendo?",
+    "estados": {
+      "falta": "No sé poner límites, no sé decir que no, me cuesta la disciplina para lo que me hace bien.",
+      "equilibrio": "Pongo límites justos, digo que no cuando toca, y tengo foco y disciplina sin volverme rígido.",
+      "exceso": "Me exijo o exijo a otros de más; digo que no a todo; el enojo y la ira aparecen seguido."
+    },
+    "ejercicio": "El no pendiente",
+    "audio": "4:03",
+    "lectura": {
+      "exceso": "cortás de más",
+      "falta": "te cuesta decir que no"
+    },
+    "test": {
+      "situacion": "Alguien te pide algo que no querés hacer.",
+      "pregunta": "¿Qué suele pasar?",
+      "opciones": [
+        {
+          "texto": "Digo que sí, y después me pesa.",
+          "hacia": "falta"
+        },
+        {
+          "texto": "Digo que no sin culpa, y si puedo propongo otra cosa.",
+          "hacia": "equilibrio"
+        },
+        {
+          "texto": "Corto en seco. A veces más duro de lo que quería.",
+          "hacia": "exceso"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tiferet",
+    "pregunta": "¿Te querés de verdad?",
+    "subtitulo": "La autoestima",
+    "concepto": [
+      "Tiferet está en el centro del Árbol, y es el corazón: la autoestima sana, la armonía interna, el amor propio real (ni soberbia, ni rebajarse).",
+      "Estar bien en Tiferet es tener una autoestima justa: quererte por lo que sos, no solo por lo que lográs. Cuando el centro está firme, los desafíos de la vida no te sacan la paz. Y desde ahí, dice la tradición, podés conectar con la identidad de tu alma y con tu propósito."
+    ],
+    "apertura": "¿Qué parte de mi vida necesita volver al equilibrio?",
+    "estados": {
+      "falta": "Falta de paz interior, no saber quererme, no estar a gusto conmigo; la tristeza o los celos asomando.",
+      "equilibrio": "Autoestima sana, paz interior que los golpes del día no me tumban, a gusto con quién soy.",
+      "exceso": "Soberbia, o vivir demasiado mirándome a mí mismo sin dejar lugar a lo demás."
+    },
+    "ejercicio": "Dos voces",
+    "audio": "3:36",
+    "lectura": {
+      "exceso": "te ponés por encima",
+      "falta": "te rebajás"
+    },
+    "test": {
+      "situacion": "Te felicitan por algo que hiciste bien.",
+      "pregunta": "¿Qué te pasa?",
+      "opciones": [
+        {
+          "texto": "Le resto importancia: no fue para tanto.",
+          "hacia": "falta"
+        },
+        {
+          "texto": "Me parece justo: suelo hacerlo mejor que el resto.",
+          "hacia": "exceso"
+        },
+        {
+          "texto": "Lo agradezco y me lo creo.",
+          "hacia": "equilibrio"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bina",
+    "pregunta": "¿Tu mente te ordena, o te ata?",
+    "subtitulo": "La mente",
+    "concepto": [
+      "Biná es la mente racional: la que ordena, entiende, organiza y le da forma a lo que sentís y pensás.",
+      "Estar bien en Biná es usar la mente al servicio del amor, la claridad y tus prioridades: ordenar tu vida, distribuir tu energía, entender lo que te pasa. El desequilibrio es la mente en bucle: ansiedad, pensar todos los escenarios negativos, control que no suelta."
+    ],
+    "apertura": "¿Qué necesito ordenar en mi cabeza y en mi vida?",
+    "estados": {
+      "falta": "Mente tan desordenada que no logro organizar mi vida ni mis prioridades.",
+      "equilibrio": "Uso la mente para ordenarme, entender y priorizar, sin quedar atrapado en ella.",
+      "exceso": "Control sobre todo, ansiedad, bucle de pensamientos, imaginar siempre lo peor."
+    },
+    "ejercicio": "Vaciar la cabeza",
+    "audio": "6:26",
+    "lectura": {
+      "exceso": "la cabeza te da vueltas",
+      "falta": "te falta orden"
+    },
+    "test": {
+      "situacion": "Es de noche y te acostás.",
+      "pregunta": "¿Qué pasa con tu cabeza?",
+      "opciones": [
+        {
+          "texto": "Me cuesta acordarme qué hice: el día pasó en desorden.",
+          "hacia": "falta"
+        },
+        {
+          "texto": "Sigue repasando todo lo del día.",
+          "hacia": "exceso"
+        },
+        {
+          "texto": "Repaso un poco y me suelto.",
+          "hacia": "equilibrio"
+        }
+      ]
+    }
+  },
+  {
+    "id": "jojma",
+    "pregunta": "¿Escuchás tu intuición?",
+    "subtitulo": "La intuición",
+    "concepto": [
+      "Jojmá es la chispa: la intuición, la inspiración, eso que sabés antes de poder explicarlo. La información sutil que llega y que después la mente (Biná) ordena.",
+      "Estar bien en Jojmá es darle lugar a esa voz, a través de la quietud, la meditación, los sueños, la naturaleza, sin desconectarte del mundo concreto (podés desconectarte un rato y luego integrar). Ni ignorarla del todo, ni vivir solo ahí arriba “fugándote” de la vida real."
+    ],
+    "apertura": "¿Qué me viene diciendo mi intuición que todavía no escuché?",
+    "estados": {
+      "falta": "No le doy lugar a la intuición ni a la quietud; solo confío en lo racional.",
+      "equilibrio": "Escucho la intuición y la bajo a tierra; le doy espacio a la quietud sin abandonar mi vida concreta.",
+      "exceso": "Vivo solo en lo espiritual, me “fugo” de lo cotidiano, todo meditación y nada de aterrizaje."
+    },
+    "ejercicio": "Silencio",
+    "audio": "3:43",
+    "lectura": {
+      "exceso": "solo te guiás por corazonadas",
+      "falta": "no escuchás tu intuición"
+    },
+    "test": {
+      "situacion": "Algo te da una corazonada, pero no sabés explicar por qué.",
+      "pregunta": "¿Qué hacés?",
+      "opciones": [
+        {
+          "texto": "La tengo en cuenta y la chequeo con lo que sé.",
+          "hacia": "equilibrio"
+        },
+        {
+          "texto": "La descarto: si no tiene lógica, no cuenta.",
+          "hacia": "falta"
+        },
+        {
+          "texto": "La sigo sin dudar, aunque los datos digan otra cosa.",
+          "hacia": "exceso"
+        }
+      ]
+    }
+  },
+  {
+    "id": "keter",
+    "pregunta": "¿Para qué estás acá?",
+    "subtitulo": "El sentido",
+    "concepto": [
+      "Keter es la corona: la unidad, el sentido, la conexión con algo más grande que vos. La sensación de que tu vida tiene dirección más allá de los resultados del día.",
+      "Estar bien en Keter es crecer de forma constante hacia tu mejor versión, sintiéndote parte de un todo, sin creerte el centro del universo ni despreciar lo cotidiano. Es la calma de fondo que da saber que hay un sentido, aunque no todo salga."
+    ],
+    "apertura": "¿Hacia dónde estoy creciendo, y para qué?",
+    "estados": {
+      "falta": "No siento ninguna dirección; vivo sin un para qué, solo reaccionando.",
+      "equilibrio": "Crezco hacia mi mejor versión, con sentido, sintiéndome parte de algo más grande y sin soltar lo concreto.",
+      "exceso": "Me creo el centro de todo, o me voy tan “arriba” que desprecio lo terrenal."
+    },
+    "ejercicio": "Propósito de mi vida",
+    "audio": "1:58",
+    "lectura": {
+      "exceso": "estás en las nubes",
+      "falta": "te falta dirección"
+    },
+    "test": {
+      "situacion": "Te preguntan para qué hacés lo que hacés.",
+      "pregunta": "¿Qué respondés?",
+      "opciones": [
+        {
+          "texto": "No sé bien: voy haciendo.",
+          "hacia": "falta"
+        },
+        {
+          "texto": "Tengo una idea clara, aunque la sigo afinando.",
+          "hacia": "equilibrio"
+        },
+        {
+          "texto": "Hablo de grandes ideales, pero me cuesta bajarlos al día a día.",
+          "hacia": "exceso"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,49 @@
+---
+/** Footer of the home, the test and the energy pages: the bowl, full. */
+import { APP, COMUNIDAD_WHATSAPP, INSTAGRAM, PATHS, TIENDAS } from '../../vasija';
+import { PUBLISHER } from '../../lib/site';
+import { url } from '../../lib/url';
+import Vaso from './Vaso.astro';
+
+const enlaces = [
+  { label: 'Privacidad', href: PATHS.privacy },
+  { label: 'Soporte', href: PATHS.support },
+  { label: 'Borrar cuenta', href: PATHS.deleteAccount },
+  { label: 'App Store', href: TIENDAS.ios.url },
+  { label: 'Google Play', href: TIENDAS.android.url },
+  { label: 'Instagram', href: INSTAGRAM },
+  { label: 'Comunidad', href: COMUNIDAD_WHATSAPP },
+];
+const enTest = Astro.url.pathname.startsWith(PATHS.test);
+---
+
+<footer class="c-pie">
+  <div class="c-ancho">
+    <div class="c-pie-datos">
+      <p>
+        {APP.name}. {APP.tagline}.
+      </p>
+      <ul>
+        {enlaces.map((l) => (
+          <li>
+            <a href={url(l.href)}>{l.label}</a>
+          </li>
+        ))}
+        <li>
+          <a href={`mailto:${APP.email}`}>{APP.email}</a>
+        </li>
+      </ul>
+    </div>
+    <div class="c-pie-vaso">
+      <Vaso id="vaso-pie" nivel={0.94} />
+      <div class="c-pie-texto">
+        <p>Tu Árbol te espera.</p>
+        {!enTest && <a href={url(PATHS.test)}>Empezar por el test</a>}
+      </div>
+    </div>
+    <p class="c-pie-legal">
+      © {new Date().getFullYear()} {APP.publisher}, {APP.publisherCountry}. Una app de{' '}
+      <a href={PUBLISHER.url}>{PUBLISHER.brand}</a>
+    </p>
+  </div>
+</footer>

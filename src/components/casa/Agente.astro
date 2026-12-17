@@ -1,0 +1,90 @@
+---
+/**
+ * Demo of the assistant, which the app does not have yet (hence "Muy pronto"). The answers are written by hand from the
+ * texts of each energy; Kevin has to approve them before they go out.
+ */
+import { DIEZ, LINEAS } from '../../datos/arbol';
+import { PATHS } from '../../vasija';
+import { url } from '../../lib/url';
+
+const CASOS = [
+  {
+    id: 'gevura',
+    tema: 'Me cuesta decir que no',
+    pregunta: 'Dije que sí otra vez y quería decir que no.',
+    respuesta:
+      'Eso es Gevurá en falta: sabés lo que querés y te cuesta decirlo. No hace falta empezar por el no más difícil. ¿Cuál es el más chico que podrías decir esta semana, y a quién?',
+  },
+  {
+    id: 'bina',
+    tema: 'La cabeza no me para a la noche',
+    pregunta: 'Me acuesto y la cabeza sigue trabajando.',
+    respuesta:
+      'Biná es la mente que ordena. Cuando está en exceso entra en bucle y repasa todo lo que puede salir mal. Antes de dormir, escribí lo que te da vueltas, sin ordenarlo. ¿Qué es lo primero que aparece?',
+  },
+  {
+    id: 'keter',
+    tema: 'No sé para dónde voy',
+    pregunta: 'Tengo todo lo que quería y no sé para qué.',
+    respuesta:
+      'Esa pregunta es de Keter: sentir que tu vida tiene dirección más allá de los resultados del día. No se contesta de una vez. ¿Cuándo fue la última vez que algo te hizo sentir que estabas en tu lugar?',
+  },
+].map((c) => ({ ...c, energia: DIEZ.find((e) => e.id === c.id)!, ruta: ['maljut', 'yesod', 'tiferet', c.id] }));
+
+const datos = JSON.stringify(CASOS.map(({ pregunta, respuesta, ruta }) => ({ pregunta, respuesta, ruta })));
+---
+
+<section class="c-banda c-tinta c-agente c-listo" data-agente={datos} aria-labelledby="agente-h">
+  <div class="c-ancho c-dos">
+    <svg class="c-agente-arbol" viewBox="30 6 260 448" aria-hidden="true">
+      <path class="c-lineas" d={LINEAS}></path>
+      <polyline data-rastro></polyline>
+      {DIEZ.map((e) => (
+        <circle data-nodo={e.id} cx={e.x} cy={e.y} r="12" />
+      ))}
+      <circle class="c-agente-luz" data-luz r="0"></circle>
+    </svg>
+    <div class="c-agente-texto">
+      <div class="c-entre">
+        <h2 id="agente-h" class="c-versalitas">
+          Preguntale a Vasija
+        </h2>
+        <p class="c-versalitas">Muy pronto</p>
+      </div>
+      <div class="c-agente-charla" aria-hidden="true">
+        <p class="c-agente-pregunta" data-pregunta>
+          {CASOS[0].pregunta}
+        </p>
+        <p class="c-agente-respuesta" data-respuesta>
+          {CASOS[0].respuesta}
+        </p>
+      </div>
+      <div class="c-agente-fuentes">
+        {CASOS.map((c, i) => (
+          <p data-fuente hidden={i > 0}>
+            Sale de {c.energia.nombre}, {c.energia.subtitulo.toLowerCase()}.{' '}
+            <a href={url(`${PATHS.energias}${c.id}/`)}>Leer más sobre {c.energia.nombre}</a>
+          </p>
+        ))}
+      </div>
+      <ul class="c-temas">
+        {CASOS.map((c, i) => (
+          <li>
+            <button type="button" data-tema aria-pressed={i === 0 ? 'true' : 'false'}>
+              {c.tema}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div class="c-entre c-nota">
+        <p>
+          Es una inteligencia artificial. Va a responder con lo que enseña Vasija y decirte de dónde lo sacó. Tu diario
+          lo va a leer solo si le das permiso.
+        </p>
+        <button type="button" class="c-enlace" data-pausa hidden>
+          Pausar la animación
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

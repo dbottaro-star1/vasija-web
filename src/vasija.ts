@@ -2,8 +2,9 @@
  * Vasija, a personal growth app inspired by the Kabbalah (iOS and Android), published by delbueno SAS with the
  * method of Kevin Jakter. Positioning since 26 Nov 2026, after Kevin's feedback: personal growth first, the
  * Kabbalah as inspiration, no religious tone (no "Dios", "Creador", "mística" or "judaísmo" anywhere).
- * The site lives at https://vasija.app: a landing that sends people to the App Store and Google Play (the app is out
- * since 16 Dec 2026), and the privacy, support and account deletion pages the stores ask for. Spanish only (Rioplatense, "vos"), like the app.
+ * The site lives at https://vasija.app: the home (the Tree as a menu, the test, what the app does), one page per energy,
+ * the landing for campaigns (/descargar/, sends people to the App Store and Google Play; the app is out since
+ * 16 Dec 2026), and the privacy, support and account deletion pages the stores ask for. Spanish only (Rioplatense, "vos"), like the app.
  *
  * Name agreed with Kevin on 12 Nov 2026. Brand: the "Tikún" mark with the full name on the web and social media
  * (src/components/LogoVasija.astro), the "Recibir" mark as the app icon and favicon.
@@ -53,6 +54,10 @@ export const LINK_APP = '/app/';
 
 export const PATHS = {
   home: '/',
+  /** The landing that only sends people to the stores: for campaigns. Out of search results. */
+  landing: '/descargar/',
+  test: '/test/',
+  energias: '/energias/',
   privacy: '/privacidad/',
   support: '/soporte/',
   deleteAccount: '/borrar-cuenta/',
@@ -124,3 +129,12 @@ export const PACK_KEVIN = 'https://kevinjakter.gumroad.com/l/bundle';
 
 /** The Vasija community on WhatsApp. */
 export const COMUNIDAD_WHATSAPP = 'https://chat.whatsapp.com/KS7CNwaLXyuHm5c99BJYGV';
+
+/** Instagram. */
+export const INSTAGRAM = 'https://www.instagram.com/vasijaapp';
+
+/**
+ * Sections of the home that talk about something the app does not do yet (they carry a "Muy pronto" label) or about a
+ * programme with a date. Turn one off here and it leaves the page; nothing else to touch.
+ */
+export const SECCIONES = { agente: true, frase: true, cuarentaYNueve: true } as const;
