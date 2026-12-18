@@ -1,6 +1,6 @@
 ---
 /** Header of the home, the test and the energy pages. It sits inside the first colour band and takes its ink. */
-import { APP, LINK_APP, PATHS } from '../../vasija';
+import { APP, LINK_APP, LINK_PLATAFORMA, PATHS } from '../../vasija';
 import { url } from '../../lib/url';
 
 const enlaces = [
@@ -26,9 +26,14 @@ const enlaces = [
       <a href={url(l.href)}>{l.label}</a>
     ))}
   </nav>
-  <a class="c-boton c-boton-chico" href={LINK_APP}>
-    Bajar la app
-  </a>
+  <div class="c-acciones">
+    <a class="c-entrar" href={LINK_PLATAFORMA}>
+      Entrar
+    </a>
+    <a class="c-boton c-boton-chico" href={LINK_APP}>
+      Bajar la app
+    </a>
+  </div>
   <details class="c-menu">
     <summary>Menú</summary>
     <nav aria-label="Menú">

@@ -52,6 +52,9 @@ export const TIENDAS = {
 /** Short link that opens the right store on each phone (and the download section on a computer). */
 export const LINK_APP = '/app/';
 
+/** Mi Vasija: la plataforma con login (la app en el navegador), con la misma cuenta que el teléfono. */
+export const LINK_PLATAFORMA = 'https://mi.vasija.app';
+
 export const PATHS = {
   home: '/',
   /** The landing that only sends people to the stores: for campaigns. Out of search results. */

@@ -253,6 +253,28 @@ button.c-enlace[data-pausa] {
   display: none;
 }
 
+/* "Entrar" (a mi.vasija.app) junto a "Bajar la app": mismo alto, con borde y sin relleno, para que
+   el botón de sol siga siendo el principal. Toma el color de la banda en la que está la cabeza. */
+.c-acciones {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.c-entrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 1.1875rem;
+  text-decoration: none;
+}
+.c-entrar:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
 @media (max-width: 900px) {
   .c-nav {
     display: none;
@@ -261,7 +283,7 @@ button.c-enlace[data-pausa] {
     display: block;
     order: 1;
   }
-  .c-cabeza > .c-boton {
+  .c-cabeza > .c-acciones {
     order: 2;
   }
   .c-menu summary {
@@ -301,8 +323,12 @@ button.c-enlace[data-pausa] {
     font-size: 1.6875rem;
     gap: 8px;
   }
-  .c-boton-chico {
+  .c-boton-chico,
+  .c-entrar {
     padding-inline: 14px;
+  }
+  .c-acciones {
+    gap: 8px;
   }
 }
 
