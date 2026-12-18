@@ -1,0 +1,160 @@
+---
+/** One page per energy, with the texts Kevin approved for the app (src/datos/energias.json). */
+import '../../styles/casa.css';
+import CabezaCasa from '../../components/casa/CabezaCasa.astro';
+import Vaso from '../../components/casa/Vaso.astro';
+import { DIEZ, type Diez } from '../../datos/arbol';
+import Layout from '../../layouts/Layout.astro';
+import { url } from '../../lib/url';
+import { LINK_APP, PATHS } from '../../vasija';
+
+export function getStaticPaths() {
+  return DIEZ.map((energia, i) => ({
+    params: { id: energia.id },
+    props: { energia, antes: DIEZ[i - 1], despues: DIEZ[i + 1] },
+  }));
+}
+
+interface Props {
+  energia: Diez;
+  antes?: Diez;
+  despues?: Diez;
+}
+const { energia: e, antes, despues } = Astro.props;
+
+const title = `${e.nombre}, ${e.subtitulo.toLowerCase()}`;
+/** Descriptions of 140 to 155 characters (scripts/check-seo.mjs): the longest ending that fits. */
+const base = `Qué es ${e.nombre} en el Árbol de la Vida y cómo se siente cuando falta, cuando sobra y cuando está en equilibrio.`;
+const colas = [
+  '',
+  ` ${e.pregunta}`,
+  ` Con su ejercicio: ${e.ejercicio}.`,
+  ' Con una pregunta y un ejercicio.',
+  ' Con su pregunta y su ejercicio en la app.',
+];
+const description = colas.map((c) => base + c).find((d) => d.length >= 140 && d.length <= 155) ?? base;
+
+const ESTADOS = [
+  { nombre: 'En falta', texto: e.estados.falta },
+  { nombre: 'En equilibrio', texto: e.estados.equilibrio },
+  { nombre: 'En exceso', texto: e.estados.exceso },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  trail={[
+    { name: 'Las diez energías', path: PATHS.energias },
+    { name: e.nombre, path: `${PATHS.energias}${e.id}/` },
+  ]}
+  casa
+>
+  <section class:list={['c-energia', `c-zona-${e.zona}`]}>
+    <CabezaCasa />
+    <div class="c-ancho c-energia-in">
+      <h1>
+        {e.nombre}
+        <span class="c-solo-lector">, {e.subtitulo.toLowerCase()}</span>
+      </h1>
+      <div class="c-energia-datos">
+        <p class="c-energia-intro">{e.concepto[0]}</p>
+        <p class="c-energia-lado">
+          <span lang="he" dir="rtl">
+            {e.hebreo}
+          </span>
+          <span>{e.subtitulo}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-banda c-papel" data-estados aria-label={`${e.nombre} en falta, en equilibrio y en exceso`}>
+    <div class="c-ancho c-dos c-estados">
+      <div class="c-estados-vaso">
+        <Vaso id="vaso-energia" nivel={0.78} />
+        <svg class="c-derrame" viewBox="5 12.4 22 11.4" aria-hidden="true">
+          <path d="M6 13.1 Q16 9.4 26 13.1 Z" fill="var(--k-sol)"></path>
+          <path
+            d="M26.55 13 A10.75 10.75 0 0 1 23.9 20.3 M5.45 13 A10.75 10.75 0 0 0 6.5 17.7"
+            fill="none"
+            stroke="var(--k-sol)"
+            stroke-width="0.62"
+            stroke-linecap="round"
+          ></path>
+          <circle cx="23.6" cy="22.4" r="0.5" fill="var(--k-sol)"></circle>
+          <circle cx="23.6" cy="24.6" r="0.36" fill="var(--k-sol)"></circle>
+        </svg>
+      </div>
+      <div>
+        <ul class="c-metas">
+          {ESTADOS.map((s, i) => (
+            <li>
+              <button type="button" data-estado aria-pressed={i === 1 ? 'true' : 'false'}>
+                {s.nombre}
+              </button>
+              <p data-texto>{s.texto}</p>
+            </li>
+          ))}
+        </ul>
+        <button type="button" class="c-enlace" data-pausa hidden>
+          Pausar la animación
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-banda c-cielo">
+    <div class="c-ancho c-pregunta">
+      <h2 class="c-titulo-grande">{e.pregunta}</h2>
+      <div>
+        <p class="c-parrafo">{e.concepto[1]}</p>
+        <p class="c-mano">{e.apertura}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-banda c-noche-azul">
+    <div class="c-ancho c-hacer">
+      <h2 class="c-titulo">Para hacer, no para leer.</h2>
+      <div>
+        <p class="c-parrafo">
+          En la app, {e.nombre} tiene su ejercicio, “{e.ejercicio}”, un audio de {e.audio} minutos y un compromiso chico
+          con recordatorio. Es gratis.
+        </p>
+        <div class="c-fila">
+          <a class="c-boton" href={LINK_APP}>
+            Hacerlo en la app
+          </a>
+          <a class="c-enlace" href={url(PATHS.test)}>
+            Hacer el test
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="c-vecinas" aria-label="Otras energías">
+    {antes && (
+      <a href={url(`${PATHS.energias}${antes.id}/`)}>
+        <span>La anterior</span>
+        {antes.nombre}, {antes.subtitulo.toLowerCase()}
+      </a>
+    )}
+    {despues ? (
+      <a href={url(`${PATHS.energias}${despues.id}/`)}>
+        <span>La que sigue</span>
+        {despues.nombre}, {despues.subtitulo.toLowerCase()}
+      </a>
+    ) : (
+      <a href={url(PATHS.energias)}>
+        <span>El Árbol completo</span>
+        Las diez energías
+      </a>
+    )}
+  </nav>
+</Layout>
+
+<script>
+  import '../../scripts/casa/energia';
+</script>

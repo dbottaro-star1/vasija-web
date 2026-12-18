@@ -1,0 +1,67 @@
+---
+/** Demo of the phrase of the day, which the app does not have yet. Kevin has to approve the phrases. */
+import Vaso from './Vaso.astro';
+
+const METAS = [
+  { nombre: 'Poner límites', dia: 'lunes', frase: 'Puedo decir que no y seguir queriendo a quien me lo pide.' },
+  { nombre: 'Hablar claro', dia: 'martes', frase: 'Digo lo que siento antes de que se me acumule.' },
+  { nombre: 'Ordenar la cabeza', dia: 'miércoles', frase: 'No tengo que resolver todo hoy. Elijo una cosa.' },
+  { nombre: 'Darme tiempo a mí', dia: 'jueves', frase: 'Lo que me doy a mí también le llega a los demás.' },
+  { nombre: 'Disfrutar más', dia: 'viernes', frase: 'Hoy hago algo solo porque me gusta.' },
+];
+---
+
+<section class="c-banda c-arena c-frase" data-frase={JSON.stringify(METAS)} aria-labelledby="frase-h">
+  <div class="c-ancho c-dos c-apoyado">
+    <div class="c-frase-texto">
+      <h2 id="frase-h" class="c-versalitas">
+        Estoy trabajando en
+      </h2>
+      <ul class="c-metas">
+        {METAS.map((m, i) => (
+          <li>
+            <button type="button" data-meta aria-pressed={i === 0 ? 'true' : 'false'}>
+              {m.nombre}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="c-parrafo">
+        Elegís en qué estás y a la mañana te llega una frase para eso. Una por día, como mucho, y a la hora que vos
+        digas. Llega pronto a la app.
+      </p>
+      <button type="button" class="c-enlace" data-pausa hidden>
+        Pausar la animación
+      </button>
+    </div>
+    <div class="c-telefono c-telefono-noche">
+      <Vaso id="vaso-frase" nivel={0.25} class="c-frase-vaso" />
+      <p class="c-frase-dia" data-dia>
+        {METAS[0].dia}
+      </p>
+      <p class="c-frase-hora">8:12</p>
+      <div class="c-aviso" data-aviso>
+        <svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#3E5674"></rect>
+          <path
+            d="M14.5 23.9a17.5 17.5 0 0 0 35 0"
+            fill="none"
+            stroke="#F0F0EE"
+            stroke-width="3.2"
+            stroke-linecap="round"
+          ></path>
+          <circle cx="32" cy="29.5" r="5.8" fill="#F2EBA0"></circle>
+        </svg>
+        <div>
+          <p class="c-aviso-cabeza">
+            <strong data-nombre>{METAS[0].nombre}</strong>
+            <span>ahora</span>
+          </p>
+          <p class="c-aviso-texto" data-texto>
+            {METAS[0].frase}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

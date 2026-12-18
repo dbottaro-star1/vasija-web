@@ -1,6 +1,6 @@
 /**
  * vasija.app/app (and /app/): the short link for social media, bios and QR codes. It opens the App Store on an iPhone or iPad,
- * Google Play on Android, and the download section of the home page anywhere else. Store links: src/vasija.ts.
+ * Google Play on Android, and the download section of the landing (/descargar/) anywhere else. Store links: src/vasija.ts.
  */
 
 interface Context {
@@ -12,7 +12,7 @@ const GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=app.vasija';
 
 export function onRequest(context: Context): Response {
   const agente = context.request.headers.get('user-agent') ?? '';
-  let destino = new URL('/#descargar', context.request.url).toString();
+  let destino = new URL('/descargar/#descargar', context.request.url).toString();
   if (/iPhone|iPad|iPod/i.test(agente)) destino = APP_STORE;
   else if (/Android/i.test(agente)) destino = GOOGLE_PLAY;
 

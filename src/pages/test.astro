@@ -1,0 +1,118 @@
+---
+/** The test: the app's short diagnosis, ten everyday situations. No sign up; the answers never leave the browser. */
+import '../styles/casa.css';
+import CabezaCasa from '../components/casa/CabezaCasa.astro';
+import Vaso from '../components/casa/Vaso.astro';
+import { DIEZ, LINEAS } from '../datos/arbol';
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/url';
+import { LINK_APP, PATHS } from '../vasija';
+
+const title = 'Test: ¿qué energía te pide atención hoy?';
+const description =
+  'Diez situaciones de todos los días y tu Árbol de la Vida se pinta: qué está en equilibrio, qué te falta y qué te desborda. Gratis y sin registrarte.';
+
+const datos = JSON.stringify(
+  DIEZ.map((e) => ({ id: e.id, nombre: e.nombre, area: e.subtitulo.toLowerCase(), lectura: e.lectura })),
+);
+---
+
+<Layout title={title} description={description} trail={[{ name: 'Test', path: PATHS.test }]} casa>
+  <div class="c-noche-azul c-test" data-test={datos}>
+    <CabezaCasa />
+    <div class="c-ancho c-dos c-test-in" data-preguntas>
+      <div>
+        <noscript>
+          <p class="c-parrafo">Para hacer el test hay que tener JavaScript activado.</p>
+        </noscript>
+        {DIEZ.map((e, i) => (
+          <div class="c-situacion" data-situacion hidden={i > 0}>
+            <p class="c-versalitas">Situación {i + 1} de 10</p>
+            {i === 0 ? (
+              <h1 class="c-titulo" data-titulo tabindex="-1">
+                {e.test.situacion}
+              </h1>
+            ) : (
+              <h2 class="c-titulo" data-titulo tabindex="-1">
+                {e.test.situacion}
+              </h2>
+            )}
+            <p class="c-primera-pregunta">{e.test.pregunta}</p>
+            <ul class="c-opciones">
+              {e.test.opciones.map((o) => (
+                <li>
+                  <button type="button" data-hacia={o.hacia} aria-pressed="false">
+                    {o.texto}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div class="c-fila">
+          <button type="button" class="c-enlace" data-saltar>
+            No me pasa, o no sé
+          </button>
+          <button type="button" class="c-enlace" data-atras hidden>
+            Volver a la anterior
+          </button>
+        </div>
+        <p class="c-test-nota">Tus respuestas quedan en este navegador: no se guardan ni se mandan a ningún lado.</p>
+      </div>
+      <Vaso id="vaso-test" luz class="c-primera-vaso" />
+    </div>
+
+    <div class="c-ancho c-dos c-test-in" data-resultado hidden>
+      <svg class="c-test-arbol" viewBox="-70 0 460 460" aria-hidden="true">
+        <path class="c-lineas" d={LINEAS}></path>
+        {DIEZ.map((e) => (
+          <g data-nodo={e.id} data-estado="sin">
+            <circle class="c-halo" cx={e.x} cy={e.y} r="33" />
+            <circle cx={e.x} cy={e.y} r="17" />
+            <text x={e.x < 160 ? e.x - 27 : e.x + 27} y={e.y + 6} text-anchor={e.x < 160 ? 'end' : 'start'}>
+              {e.nombre}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <div class="c-test-lectura">
+        <h2 class="c-titulo" data-res-titulo tabindex="-1">
+          Tu Árbol, hoy
+        </h2>
+        <p class="c-parrafo" data-res-texto></p>
+        <p class="c-mano">Es una hipótesis, no una sentencia.</p>
+        <ul class="c-leyenda">
+          <li>
+            <i data-estado="equilibrio"></i>En equilibrio
+          </li>
+          <li>
+            <i data-estado="falta"></i>En falta
+          </li>
+          <li>
+            <i data-estado="exceso"></i>En exceso
+          </li>
+        </ul>
+        <div class="c-fila">
+          <a class="c-boton" href={LINK_APP}>
+            Trabajarlo en la app, gratis
+          </a>
+          <a class="c-enlace" href={url(PATHS.energias)} data-entrar data-base={url(PATHS.energias)}>
+            Leer más
+          </a>
+        </div>
+        <div class="c-fila">
+          <button type="button" class="c-enlace" data-compartir>
+            Pasarle el test a alguien
+          </button>
+          <button type="button" class="c-enlace" data-otra>
+            Hacerlo de nuevo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import '../scripts/casa/test';
+</script>

@@ -1,0 +1,35 @@
+---
+/**
+ * The brand mark at full scale: the bowl with its golden repair, filling up with light. `nivel` goes from 0 (empty) to 1
+ * (full); scripts change it through the --nivel custom property.
+ */
+interface Props {
+  id: string;
+  nivel?: number;
+  luz?: boolean;
+  class?: string;
+}
+const { id, nivel = 0.08, luz = false, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['c-vaso', className]}
+  viewBox={luz ? '5 4.6 22 19.2' : '5 12.4 22 11.4'}
+  fill="none"
+  stroke-linecap="round"
+  aria-hidden="true"
+  style={`--nivel: ${nivel}`}
+>
+  <defs>
+    <clipPath id={id}>
+      <path d="M6 13 A10 10 0 0 0 26 13 Z"></path>
+    </clipPath>
+  </defs>
+  <g clip-path={`url(#${id})`}>
+    <rect class="c-vaso-luz" x="5" y="13" width="22" height="11"></rect>
+  </g>
+  <path d="M6 13 A10 10 0 0 0 10.1 21.1" stroke="currentColor" stroke-width="0.5"></path>
+  <path d="M12.2 22.2 A10 10 0 0 0 26 13" stroke="currentColor" stroke-width="0.5"></path>
+  <path d="M10.1 21.1 L12.2 22.2" stroke="#c9a75e" stroke-width="0.8"></path>
+  {luz && <circle cx="16" cy="8" r="2.4" fill="var(--k-sol)" />}
+</svg>

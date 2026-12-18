@@ -1,0 +1,40 @@
+---
+/** Header of the home, the test and the energy pages. It sits inside the first colour band and takes its ink. */
+import { APP, LINK_APP, PATHS } from '../../vasija';
+import { url } from '../../lib/url';
+
+const enlaces = [
+  { label: 'Las diez energías', href: PATHS.energias },
+  { label: 'El test', href: PATHS.test },
+  { label: 'Cómo es la app', href: `${PATHS.home}#app` },
+  { label: 'Para profundizar', href: `${PATHS.home}#profundizar` },
+];
+---
+
+<header class="c-cabeza c-ancho">
+  <a class="c-marca" href={url(PATHS.home)} aria-label={`${APP.fullName}, inicio`}>
+    <svg viewBox="4 4 24 21" width="38" height="33" fill="none" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 13 A10 10 0 0 0 10.1 21.1" stroke="currentColor" stroke-width="1.6"></path>
+      <path d="M12.2 22.2 A10 10 0 0 0 26 13" stroke="currentColor" stroke-width="1.6"></path>
+      <path d="M10.1 21.1 L12.2 22.2" stroke="#c9a75e" stroke-width="2.3"></path>
+      <circle cx="16" cy="8" r="2.4" fill="var(--k-sol)"></circle>
+    </svg>
+    {APP.name}
+  </a>
+  <nav class="c-nav" aria-label="Principal">
+    {enlaces.map((l) => (
+      <a href={url(l.href)}>{l.label}</a>
+    ))}
+  </nav>
+  <a class="c-boton c-boton-chico" href={LINK_APP}>
+    Bajar la app
+  </a>
+  <details class="c-menu">
+    <summary>Menú</summary>
+    <nav aria-label="Menú">
+      {enlaces.map((l) => (
+        <a href={url(l.href)}>{l.label}</a>
+      ))}
+    </nav>
+  </details>
+</header>

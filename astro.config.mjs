@@ -19,7 +19,7 @@ export default defineConfig({
     // Every stylesheet is a file, so the CSP can say style-src 'self' (see security/csp.json).
     inlineStylesheets: 'never',
   },
-  integrations: IS_PREVIEW ? [] : [sitemap({ filter: (page) => !/\/404\/?$/.test(page) })],
+  integrations: IS_PREVIEW ? [] : [sitemap({ filter: (page) => !/\/(404|descargar)\/?$/.test(page) })],
   vite: {
     define: {
       __PREVIEW__: JSON.stringify(IS_PREVIEW),

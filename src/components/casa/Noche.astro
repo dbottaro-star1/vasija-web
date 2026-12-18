@@ -1,0 +1,78 @@
+---
+/** What the app does today at the end of a day: check-in, the energy in the Tree and the diary's two questions. */
+import { DIEZ, LINEAS } from '../../datos/arbol';
+import { TIENDAS } from '../../vasija';
+
+const PINTADAS = new Set(['maljut', 'yesod', 'hod', 'netzaj', 'jesed']);
+const PASOS = [
+  'Contás cómo te fue con lo que te propusiste',
+  'Lo que trabajaste queda en tu Árbol',
+  'Cerrás el día con dos preguntas',
+];
+---
+
+<section class="c-banda c-papel c-noche" id="app" data-noche aria-labelledby="noche-h">
+  <div class="c-ancho c-dos c-apoyado">
+    <div class="c-telefono" aria-hidden="true">
+      <div class="c-pantalla" data-pantalla>
+        <p class="c-versalitas">Gevurá, tu compromiso</p>
+        <p class="c-mano c-pantalla-compromiso">Decirle a Martín que este finde no puedo.</p>
+        <p class="c-pantalla-pregunta">¿Cómo te fue?</p>
+        <div class="c-pantalla-opciones">
+          <span data-hecho>Lo hice</span>
+          <span>A medias</span>
+          <span>Todavía no</span>
+          <i class="c-dedo" data-dedo></i>
+        </div>
+      </div>
+      <div class="c-pantalla" data-pantalla>
+        <p class="c-pantalla-pregunta">Lo hiciste. Eso ya cambió algo.</p>
+        <svg viewBox="30 0 260 456">
+          <path class="c-lineas" d={LINEAS}></path>
+          {DIEZ.filter((e) => e.id !== 'gevura').map((e) => (
+            <circle class:list={['c-punto', PINTADAS.has(e.id) && `c-punto-z${e.zona}`]} cx={e.x} cy={e.y} r="17" />
+          ))}
+          <circle class="c-onda" data-onda cx="70" cy="214" r="17"></circle>
+          <circle class="c-punto" cx="70" cy="214" r="17"></circle>
+          <circle class="c-punto c-punto-z2" data-pinta cx="70" cy="214" r="17"></circle>
+        </svg>
+      </div>
+      <div class="c-pantalla" data-pantalla>
+        <p class="c-versalitas">Cierre del día</p>
+        <p class="c-pantalla-pregunta c-chica">¿Dónde apareció hoy Gevurá?</p>
+        <p class="c-mano c-renglones" data-nota="En el mensaje a Martín. Tardé, pero lo mandé."></p>
+        <p class="c-pantalla-pregunta c-chica">¿Qué harías distinto?</p>
+        <p class="c-mano c-renglones" data-nota="Avisar antes, y no explicar tanto."></p>
+      </div>
+    </div>
+    <div class="c-noche-texto">
+      <h2 id="noche-h" class="c-titulo">
+        A la noche, dos preguntas en el teléfono.
+      </h2>
+      <ul class="c-temas c-temas-claros">
+        {PASOS.map((p) => (
+          <li>
+            <button type="button" data-paso>
+              {p}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="c-parrafo">
+        Sin rachas que se rompen ni avisos que retan. Lo que escribís lo leés solo vos. La app es gratis y no tiene
+        publicidad.
+      </p>
+      <div class="c-fila">
+        <a class="c-boton c-boton-tinta" href={TIENDAS.ios.url}>
+          App Store
+        </a>
+        <a class="c-boton c-boton-tinta" href={TIENDAS.android.url}>
+          Google Play
+        </a>
+        <button type="button" class="c-enlace" data-pausa hidden>
+          Pausar la animación
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

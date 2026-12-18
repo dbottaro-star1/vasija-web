@@ -9,6 +9,7 @@ import plexMono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-no
 
 import JsonLd from '../components/JsonLd.astro';
 import LogoVasija from '../components/LogoVasija.astro';
+import PieCasa from '../components/casa/PieCasa.astro';
 import Seo from '../components/Seo.astro';
 import { APP, COMUNIDAD_WHATSAPP, PATHS, TIENDAS } from '../vasija';
 import { breadcrumbSchema, sitewideSchema, type Crumb, type JsonLdNode } from '../lib/schema';
@@ -26,9 +27,11 @@ interface Props {
   jsonLd?: JsonLdNode[];
   /** Pages that should stay out of search results (the 404). */
   noindex?: boolean;
+  /** The home, the test and the energy pages: their own header (inside the first colour band) and footer. */
+  casa?: boolean;
 }
 
-const { title, description, trail = [], nav, jsonLd = [], noindex = false } = Astro.props;
+const { title, description, trail = [], nav, jsonLd = [], noindex = false, casa = false } = Astro.props;
 
 const path = stripBase(Astro.url.pathname);
 const ogImage = absoluteUrl('/og.png', Astro.site);
@@ -72,80 +75,86 @@ const copyright = `© ${new Date().getFullYear()} ${APP.publisher}, ${APP.publis
     <a class="k-salto" href="#main">
       Saltar al contenido
     </a>
-    <div class="k-grano" aria-hidden="true"></div>
+    {!casa && <div class="k-grano" aria-hidden="true" />}
 
-    <header class="k-cabecera" data-cabecera>
-      <div class="k-envoltura k-cabecera-in">
-        <a class="k-marca" href={url(PATHS.home)} aria-label={`${APP.fullName}, inicio`}>
-          <LogoVasija size={40} animado />
-          <span class="k-marca-texto">
-            <span class="k-marca-nombre">{APP.name}</span>
-            <span class="k-marca-bajada">{APP.tagline}</span>
-          </span>
-        </a>
-        <nav class="k-nav" aria-label="Principal">
-          {enlaces.map((l) => (
-            <a href={url(l.href)}>{l.label}</a>
-          ))}
-          <slot name="cta" />
-        </nav>
-      </div>
-    </header>
+    {!casa && (
+      <header class="k-cabecera" data-cabecera>
+        <div class="k-envoltura k-cabecera-in">
+          <a class="k-marca" href={url(PATHS.home)} aria-label={`${APP.fullName}, inicio`}>
+            <LogoVasija size={40} animado />
+            <span class="k-marca-texto">
+              <span class="k-marca-nombre">{APP.name}</span>
+              <span class="k-marca-bajada">{APP.tagline}</span>
+            </span>
+          </a>
+          <nav class="k-nav" aria-label="Principal">
+            {enlaces.map((l) => (
+              <a href={url(l.href)}>{l.label}</a>
+            ))}
+            <slot name="cta" />
+          </nav>
+        </div>
+      </header>
+    )}
 
     <main id="main" tabindex="-1">
       <slot />
     </main>
 
-    <footer class="k-pie">
-      <div class="k-envoltura k-pie-in">
-        <div class="k-pie-marca">
-          <span class="k-marca">
-            <LogoVasija size={40} />
-            <span class="k-marca-texto">
-              <span class="k-marca-nombre">{APP.name}</span>
-              <span class="k-marca-bajada">{APP.tagline}</span>
+    {casa ? (
+      <PieCasa />
+    ) : (
+      <footer class="k-pie">
+        <div class="k-envoltura k-pie-in">
+          <div class="k-pie-marca">
+            <span class="k-marca">
+              <LogoVasija size={40} />
+              <span class="k-marca-texto">
+                <span class="k-marca-nombre">{APP.name}</span>
+                <span class="k-marca-bajada">{APP.tagline}</span>
+              </span>
             </span>
-          </span>
-          <p>Una app para crecer haciendo, no leyendo. El método y los textos son de {APP.teacher}.</p>
-        </div>
-        <ul class="k-pie-links">
-          {pie.map((l) => (
+            <p>Una app para crecer haciendo, no leyendo. El método y los textos son de {APP.teacher}.</p>
+          </div>
+          <ul class="k-pie-links">
+            {pie.map((l) => (
+              <li>
+                <a href={url(l.href)} aria-current={path === l.href ? 'page' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
             <li>
-              <a href={url(l.href)} aria-current={path === l.href ? 'page' : undefined}>
-                {l.label}
+              <a href={TIENDAS.ios.url} rel="noopener">
+                App Store
               </a>
             </li>
-          ))}
-          <li>
-            <a href={TIENDAS.ios.url} rel="noopener">
-              App Store
-            </a>
-          </li>
-          <li>
-            <a href={TIENDAS.android.url} rel="noopener">
-              Google Play
-            </a>
-          </li>
-          <li>
-            <a href={COMUNIDAD_WHATSAPP} target="_blank" rel="noopener noreferrer">
-              Comunidad
-            </a>
-          </li>
-          <li>
-            <a href={`mailto:${APP.email}`}>Contacto</a>
-          </li>
-        </ul>
-        <div class="k-pie-legal">
-          <span>{copyright}</span>
-          <span>
-            Una app de{' '}
-            <a href={PUBLISHER.url} rel="noopener">
-              {PUBLISHER.brand}
-            </a>
-          </span>
+            <li>
+              <a href={TIENDAS.android.url} rel="noopener">
+                Google Play
+              </a>
+            </li>
+            <li>
+              <a href={COMUNIDAD_WHATSAPP} target="_blank" rel="noopener noreferrer">
+                Comunidad
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${APP.email}`}>Contacto</a>
+            </li>
+          </ul>
+          <div class="k-pie-legal">
+            <span>{copyright}</span>
+            <span>
+              Una app de{' '}
+              <a href={PUBLISHER.url} rel="noopener">
+                {PUBLISHER.brand}
+              </a>
+            </span>
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    )}
     <Fragment set:html="<!--email_on-->" />
 
     <script>

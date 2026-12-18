@@ -1,13 +1,13 @@
 /*
  * The look of vasija.app, taken from the app's design tokens (design/README.md in the app repo): paper, ink, slate
- * and a blue "hand" accent; EB Garamond for the voice, IBM Plex Mono for labels and Nanum Pen Script for hand-written
- * notes.
+ * and a blue "hand" accent; EB Garamond for the voice, IBM Plex Mono for labels and Caveat (the app's own) for hand-written
+ * notes: unlike Nanum Pen Script, it has accented letters.
  */
 @import '@fontsource/eb-garamond/latin-400.css';
 @import '@fontsource/eb-garamond/latin-500.css';
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-500.css';
-@import '@fontsource/nanum-pen-script/latin-400.css';
+@import '@fontsource/caveat/latin-500.css';
 @import '@fontsource/frank-ruhl-libre/hebrew-400.css';
 
 :root {
@@ -45,7 +45,7 @@
 
   --k-serif: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
   --k-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --k-mano: 'Nanum Pen Script', 'Bradley Hand', cursive;
+  --k-mano: 'Caveat', 'Bradley Hand', cursive;
   --k-hebreo: 'Frank Ruhl Libre', 'Times New Roman', serif;
 
   --k-ancho: 1120px;
@@ -178,7 +178,7 @@ main:focus {
 
 .k-mano {
   font-family: var(--k-mano);
-  font-weight: 400;
+  font-weight: 500;
   color: var(--k-acento);
 }
 
