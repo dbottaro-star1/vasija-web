@@ -3,7 +3,7 @@ name = "vasija-web"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"
 
-# Waitlist (functions/api/lista.ts). Table: migrations/0001_lista_espera.sql.
+# Waitlist from before the launch (closed; no function uses it). Table: migrations/0001_lista_espera.sql.
 [[d1_databases]]
 binding = "DB"
 database_name = "vasija-lista"
