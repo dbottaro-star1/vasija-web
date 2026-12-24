@@ -62,6 +62,8 @@ export const PATHS = {
   test: '/test/',
   energias: '/energias/',
   privacy: '/privacidad/',
+  /** Terms of use: Apple asks for them to sell the assistant's subscriptions. */
+  terms: '/terminos/',
   support: '/soporte/',
   deleteAccount: '/borrar-cuenta/',
 } as const;

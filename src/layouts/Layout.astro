@@ -42,6 +42,7 @@ const graph: JsonLdNode[] = [sitewideSchema(), ...(trail.length ? [breadcrumbSch
 const enlaces = nav ?? [{ label: `Volver a ${APP.name}`, href: PATHS.home }];
 const pie = [
   { label: 'Privacidad', href: PATHS.privacy },
+  { label: 'Términos', href: PATHS.terms },
   { label: 'Soporte', href: PATHS.support },
   { label: 'Borrar cuenta', href: PATHS.deleteAccount },
 ];

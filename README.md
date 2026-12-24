@@ -11,6 +11,7 @@ de Kevin Jakter. Astro estático en Cloudflare Pages, en español rioplatense.
 | `/descargar/`     | Landing de la app para campañas. Fuera de buscadores y del sitemap (`noindex`)                                  |
 | `/privacidad/`    | Política de privacidad (la piden App Store y Google Play)                                                       |
 | `/soporte/`       | Soporte (URL de soporte de las tiendas)                                                                         |
+| `/terminos/`      | Términos de uso, con los planes del asistente (Apple los pide para vender suscripciones)                        |
 | `/borrar-cuenta/` | Cómo borrar la cuenta (la pide Google Play)                                                                     |
 | `/og.png`         | Tarjeta para redes, generada en el build (`src/og.ts`)                                                          |
 | `/app/`           | Link corto para redes y QR: abre la tienda de cada teléfono (`functions/app/index.ts`)                          |
