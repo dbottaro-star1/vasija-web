@@ -15,22 +15,13 @@ de Kevin Jakter. Astro estático en Cloudflare Pages, en español rioplatense.
 | `/og.png`         | Tarjeta para redes, generada en el build (`src/og.ts`)                                                          |
 | `/app/`           | Link corto para redes y QR: abre la tienda de cada teléfono (`functions/app/index.ts`)                          |
 | `/tiendas/*`      | Badges oficiales de las tiendas, servidos desde vasija.app (`functions/tiendas/`)                               |
-| `/api/lista`      | Lista de espera de antes del lanzamiento (`functions/api/lista.ts`); la web ya no tiene el formulario           |
 
 ## Comandos
 
 ```bash
 npm install
-npm run dev        # http://localhost:4321 (sin la función de la lista)
+npm run dev        # http://localhost:4321
 npm run verify     # formato, tipos, build, copy, CSP y SEO: lo mismo que tiene que pasar antes de publicar
-```
-
-Para probar la lista de espera en local, con una base de prueba:
-
-```bash
-npm run build
-npx wrangler d1 migrations apply vasija-lista --local
-npx wrangler pages dev dist
 ```
 
 ## Publicación
@@ -42,25 +33,18 @@ Build: `npm run build`, salida `dist`, Node 24 (`.nvmrc`). Las ramas generan vis
   encabezados de seguridad (`scripts/build-headers.mjs`).
 - `wrangler.toml` define el binding `DB` a la base D1 `vasija-lista`.
 
-## Lista de espera
+## Lista de espera (cerrada)
 
-Cada persona que se anota queda en la tabla `lista_espera` de la base D1 `vasija-lista` (cuenta de Cloudflare):
-email (único), nombre, si ya hizo algo con Kevin, origen (utm o referrer) y fecha.
+La gente que se anotó antes del lanzamiento está en la tabla `lista_espera` de la base D1 `vasija-lista` (cuenta de
+Cloudflare): email (único), nombre, si ya hizo algo con Kevin, origen (utm o referrer) y fecha. Ya se le avisó.
+
+`/api/lista` se sacó el 24/12/2026: el formulario ya no existía, pero la dirección seguía abierta y sin límite. Cualquiera
+podía hacer que Vasija mandara mails a direcciones ajenas, con un nombre a elección en el texto, y agotar el tope diario de
+Resend, que es el mismo de los códigos para entrar a la app. Si vuelve a hacer falta un formulario que manda mails, va con
+Turnstile y un tope por IP.
 
 - **Verla:** Cloudflare → Storage & Databases → D1 → `vasija-lista` → Explore Data → `lista_espera`.
-- **Exportarla:** desde la consola de D1, `SELECT * FROM lista_espera ORDER BY creado;` y descargar el resultado, o
-  `npx wrangler d1 export vasija-lista --remote --table lista_espera --output lista.sql`.
 - **Sacar a alguien que lo pide:** `DELETE FROM lista_espera WHERE email = 'persona@correo.com';`
-- Cambios en la tabla: un archivo nuevo en `migrations/` y `npx wrangler d1 migrations apply vasija-lista --remote`.
-
-La primera vez que alguien se anota, la función le manda un mail de confirmación con Resend (dominio `send.vasija.app`,
-remitente "Vasija - Crecimiento personal" `hola@send.vasija.app`, respuestas a `hola@vasija.app`). Necesita el secreto `RESEND_API_KEY` en Cloudflare
-Pages (Settings → Variables and secrets, tipo Secret, en Production y Preview). Sin el secreto, se guarda igual y no se
-manda nada. Si alguien se anota dos veces, no recibe otro mail. El mail está en `src/correo/confirmacion.ts`; su logo
-(`public/correo/logo.png`, se regenera con `node scripts/correo-logo.mjs`) y sus fuentes (`public/correo/fuentes/`) se
-sirven desde vasija.app con CORS abierto.
-
-La función nunca escribe el email ni el nombre en los logs.
 
 ## La casa
 

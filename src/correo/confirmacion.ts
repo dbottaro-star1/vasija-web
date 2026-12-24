@@ -1,5 +1,5 @@
 /**
- * The waitlist confirmation email ("Ya estás en la lista de Vasija"), sent by functions/api/lista.ts through Resend.
+ * The waitlist confirmation email ("Ya estás en la lista de Vasija"), sent by /api/lista until 24 Dec 2026 (removed; see README).
  *
  * Same look as vasija.app: paper #F0F0EE, ink, the Tikún mark (public/correo/logo.png, because Gmail does not show
  * SVG), the name with its tagline, EB Garamond for the text and IBM Plex Mono for the yellow button. The fonts load
