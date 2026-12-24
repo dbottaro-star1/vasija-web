@@ -3,19 +3,21 @@
 Sitio de **Vasija - Crecimiento personal inspirado en la Kabbalah**, la app de delbueno SAS con el método y los textos
 de Kevin Jakter. Astro estático en Cloudflare Pages, en español rioplatense.
 
-| Ruta              | Qué es                                                                                                          |
-| ----------------- | --------------------------------------------------------------------------------------------------------------- |
-| `/`               | La casa: el Árbol como menú, una situación del test, el agente y la frase del día animados, los 49 días         |
-| `/test/`          | Test de diez situaciones. Corre en el navegador: no guarda ni manda respuestas                                  |
-| `/energias/`      | Índice de las diez energías, y una página por energía (`/energias/gevura/`). Texto en `src/datos/energias.json` |
-| `/descargar/`     | Landing de la app para campañas. Fuera de buscadores y del sitemap (`noindex`)                                  |
-| `/privacidad/`    | Política de privacidad (la piden App Store y Google Play)                                                       |
-| `/soporte/`       | Soporte (URL de soporte de las tiendas)                                                                         |
-| `/terminos/`      | Términos de uso, con los planes del asistente (Apple los pide para vender suscripciones)                        |
-| `/borrar-cuenta/` | Cómo borrar la cuenta (la pide Google Play)                                                                     |
-| `/og.png`         | Tarjeta para redes, generada en el build (`src/og.ts`)                                                          |
-| `/app/`           | Link corto para redes y QR: abre la tienda de cada teléfono (`functions/app/index.ts`)                          |
-| `/tiendas/*`      | Badges oficiales de las tiendas, servidos desde vasija.app (`functions/tiendas/`)                               |
+| Ruta              | Qué es                                                                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `/`               | La casa: el Árbol como menú, una situación del test, el agente y la frase del día animados, los 49 días                 |
+| `/test/`          | Test de diez situaciones. Corre en el navegador: no guarda ni manda respuestas                                          |
+| `/energias/`      | Índice de las diez energías, y una página por energía (`/energias/gevura/`). Texto en `src/datos/energias.json`         |
+| `/descargar/`     | Landing de la app para campañas. Fuera de buscadores y del sitemap (`noindex`)                                          |
+| `/blog/`          | Blog: un artículo nuevo cada lunes, por tema (`/blog/tema/<tema>/`) y con RSS (`/blog/rss.xml`). Guía en `docs/blog.md` |
+| `/llms.txt`       | El sitio en Markdown para buscadores con IA; `/llms-full.txt` trae las energías y los artículos enteros                 |
+| `/privacidad/`    | Política de privacidad (la piden App Store y Google Play)                                                               |
+| `/soporte/`       | Soporte (URL de soporte de las tiendas)                                                                                 |
+| `/terminos/`      | Términos de uso, con los planes del asistente (Apple los pide para vender suscripciones)                                |
+| `/borrar-cuenta/` | Cómo borrar la cuenta (la pide Google Play)                                                                             |
+| `/og.png`         | Tarjeta para redes, generada en el build (`src/og.ts`)                                                                  |
+| `/app/`           | Link corto para redes y QR: abre la tienda de cada teléfono (`functions/app/index.ts`)                                  |
+| `/tiendas/*`      | Badges oficiales de las tiendas, servidos desde vasija.app (`functions/tiendas/`)                                       |
 
 ## Comandos
 
@@ -56,6 +58,15 @@ Turnstile y un tope por IP.
 - `src/datos/energias.json` sale del contenido de la app aprobado por Kevin: si cambia allá, cambiarlo acá.
 - Campañas: `https://vasija.app/descargar/?utm_source=meta&utm_campaign=...`. El sitio no tiene Pixel ni ningún otro
   rastreo, y la política de privacidad lo dice; sumarlo obliga a cambiar la política, la CSP y pedir consentimiento.
+
+## El blog
+
+- Un archivo Markdown por artículo en `src/content/blog/`. El esquema (`src/content.config.ts`) frena el build si el
+  título, la descripción, la respuesta corta ("En corto") o las preguntas no cumplen. `npm run check:blog` frena las
+  palabras que Vasija no usa, el tuteo, las promesas y las fechas en el futuro.
+- Cada artículo genera su página con BlogPosting, FAQPage y BreadcrumbList, su tarjeta para redes (`og.png`) y entra
+  en el RSS, el sitemap, `llms.txt` y las páginas de sus energías.
+- Lo escribe y lo publica cada lunes una tarea programada de Claude, siguiendo `docs/blog.md`.
 
 ## Reglas del contenido
 

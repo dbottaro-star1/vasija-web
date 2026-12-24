@@ -1,0 +1,24 @@
+---
+/** Links to every topic that has articles. */
+import { TEMA, rutaTema, type Articulo, type Tema } from '../../datos/blog';
+import { url } from '../../lib/url';
+
+interface Props {
+  articulos: Articulo[];
+  actual?: Tema;
+}
+const { articulos, actual } = Astro.props;
+const temas = (Object.keys(TEMA) as Tema[]).filter((t) => articulos.some((a) => a.data.tema === t));
+---
+
+<nav class="b-temas" aria-label="Temas del blog">
+  <ul>
+    {temas.map((t) => (
+      <li>
+        <a href={url(rutaTema(t))} aria-current={t === actual ? 'page' : undefined}>
+          {TEMA[t].nombre}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

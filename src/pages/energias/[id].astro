@@ -1,10 +1,12 @@
 ---
 /** One page per energy, with the texts Kevin approved for the app (src/datos/energias.json). */
 import '../../styles/casa.css';
+import '../../styles/blog.css';
 import CabezaCasa from '../../components/casa/CabezaCasa.astro';
 import Vaso from '../../components/casa/Vaso.astro';
 import { DIEZ, type Diez } from '../../datos/arbol';
 import Layout from '../../layouts/Layout.astro';
+import { articulos, rutaArticulo } from '../../datos/blog';
 import { url } from '../../lib/url';
 import { LINK_APP, PATHS } from '../../vasija';
 
@@ -33,6 +35,9 @@ const colas = [
   ' Con su pregunta y su ejercicio en la app.',
 ];
 const description = colas.map((c) => base + c).find((d) => d.length >= 140 && d.length <= 155) ?? base;
+
+/** Blog articles that work on this energy, newest first (up to three). */
+const lecturas = (await articulos()).filter((a) => a.data.energias.includes(e.id as never)).slice(0, 3);
 
 const ESTADOS = [
   { nombre: 'En falta', texto: e.estados.falta },
@@ -133,6 +138,26 @@ const ESTADOS = [
       </div>
     </div>
   </section>
+
+  {lecturas.length > 0 && (
+    <section class="c-banda c-papel" aria-labelledby="lecturas-titulo">
+      <div class="c-ancho">
+        <h2 id="lecturas-titulo" class="c-versalitas">
+          Para leer sobre {e.nombre}
+        </h2>
+        <ul class="b-lista b-lista-tres">
+          {lecturas.map((a) => (
+            <li>
+              <a href={url(rutaArticulo(a))}>
+                <span class="b-lista-tema">Blog</span>
+                <span class="b-lista-titulo">{a.data.titulo}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <nav class="c-vecinas" aria-label="Otras energías">
     {antes && (

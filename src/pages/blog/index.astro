@@ -1,0 +1,53 @@
+---
+/** The blog: a new article every Monday on personal, emotional, professional and spiritual growth, and the Kabbalah. */
+import '../../styles/casa.css';
+import '../../styles/blog.css';
+import Lista from '../../components/blog/Lista.astro';
+import Temas from '../../components/blog/Temas.astro';
+import CabezaCasa from '../../components/casa/CabezaCasa.astro';
+import { articulos, fechaIso, rutaArticulo } from '../../datos/blog';
+import Layout from '../../layouts/Layout.astro';
+import { blogSchema } from '../../lib/schema';
+import { PATHS } from '../../vasija';
+
+const todos = await articulos();
+const title = 'Blog de Vasija: crecimiento personal y Kabbalah';
+const description =
+  'Un artículo nuevo cada lunes sobre desarrollo personal, emocional, profesional y espiritual, y la Kabbalah, con preguntas y ejercicios para tu vida diaria.';
+---
+
+<Layout
+  title={title}
+  description={description}
+  trail={[{ name: 'Blog', path: PATHS.blog }]}
+  jsonLd={[
+    blogSchema({
+      path: PATHS.blog,
+      nombre: 'Blog de Vasija',
+      descripcion: description,
+      articulos: todos.map((a) => ({
+        titulo: a.data.titulo,
+        path: rutaArticulo(a),
+        publicado: fechaIso(a.data.fecha),
+      })),
+    }),
+  ]}
+  casa
+>
+  <section class="c-papel b-cabeza">
+    <CabezaCasa />
+    <div class="c-ancho b-cabeza-in">
+      <h1 class="c-titulo-grande">El blog</h1>
+      <p class="c-parrafo b-intro">
+        Un artículo nuevo cada lunes para crecer en lo personal, lo emocional, lo profesional y lo espiritual, con la
+        mirada del Árbol de la Vida. Cada uno termina con preguntas y algo para hacer.
+      </p>
+      <Temas articulos={todos} />
+    </div>
+  </section>
+  <section class="c-papel b-listado" aria-label="Artículos">
+    <div class="c-ancho">
+      <Lista articulos={todos} />
+    </div>
+  </section>
+</Layout>

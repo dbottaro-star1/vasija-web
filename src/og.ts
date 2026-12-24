@@ -89,7 +89,18 @@ function logo(x: number, y: number): string {
   );
 }
 
-function card(): Element {
+/** What the card says: the default one, or an article's topic and title. */
+export interface TextoOg {
+  etiqueta: string;
+  titulo: string;
+}
+
+const POR_DEFECTO: TextoOg = { etiqueta: 'App para iPhone y Android', titulo: 'Un cuaderno para hacer, no para leer.' };
+
+/** Long article titles get a smaller size so they fit in the column (680 by about 330). */
+const tamanio = (titulo: string) => (titulo.length <= 40 ? 96 : titulo.length <= 62 ? 78 : 64);
+
+function card(texto: TextoOg): Element {
   return h(
     'div',
     {
@@ -117,7 +128,7 @@ function card(): Element {
               textTransform: 'uppercase',
               color: '#5C626C',
             },
-            'App para iPhone y Android',
+            texto.etiqueta,
           ),
           h(
             'div',
@@ -125,11 +136,11 @@ function card(): Element {
               display: 'flex',
               fontFamily: 'EB Garamond',
               fontWeight: 500,
-              fontSize: 96,
+              fontSize: tamanio(texto.titulo),
               lineHeight: 0.98,
               letterSpacing: '-0.02em',
             },
-            'Un cuaderno para hacer, no para leer.',
+            texto.titulo,
           ),
           h('div', { display: 'flex', alignItems: 'center', gap: 20, width: '100%', height: FILA }, [
             // Room for the logo, drawn after layout.
@@ -162,8 +173,8 @@ function card(): Element {
   ) as Element;
 }
 
-export async function renderOg(): Promise<Uint8Array<ArrayBuffer>> {
-  const svg = await satori(card(), {
+export async function renderOg(texto: TextoOg = POR_DEFECTO): Promise<Uint8Array<ArrayBuffer>> {
+  const svg = await satori(card(texto), {
     width: W,
     height: H,
     fonts: [

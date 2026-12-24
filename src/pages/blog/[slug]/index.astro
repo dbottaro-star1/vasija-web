@@ -1,0 +1,222 @@
+---
+/**
+ * One blog article. On top, the direct answer ("En corto") that answer engines quote; then the article with its own
+ * table of contents, the questions (also as FAQPage), the sources, and links to the energies and to the app.
+ */
+import '../../../styles/casa.css';
+import '../../../styles/blog.css';
+import { render } from 'astro:content';
+import CabezaCasa from '../../../components/casa/CabezaCasa.astro';
+import { DIEZ } from '../../../datos/arbol';
+import {
+  TEMA,
+  articulos,
+  fechaIso,
+  fechaLarga,
+  minutos,
+  rutaArticulo,
+  rutaTema,
+  type Articulo,
+} from '../../../datos/blog';
+import Layout from '../../../layouts/Layout.astro';
+import { articuloSchema } from '../../../lib/schema';
+import { absoluteUrl, url } from '../../../lib/url';
+import { LINK_APP, PATHS } from '../../../vasija';
+
+export async function getStaticPaths() {
+  const todos = await articulos();
+  return todos.map((a) => ({ params: { slug: a.id }, props: { a, todos } }));
+}
+
+interface Props {
+  a: Articulo;
+  todos: Articulo[];
+}
+const { a, todos } = Astro.props;
+const d = a.data;
+const { Content, headings } = await render(a);
+const indice = headings.filter((h) => h.depth === 2);
+const tema = TEMA[d.tema];
+const path = rutaArticulo(a);
+const energias = d.energias.map((id) => DIEZ.find((e) => e.id === id)!).filter(Boolean);
+const actualizado = d.actualizado ?? d.fecha;
+
+/** Three related articles: the ones that share energies first, then the same topic, then the newest. */
+const relacionados = todos
+  .filter((x) => x.id !== a.id)
+  .map((x) => ({
+    x,
+    puntos: x.data.energias.filter((e) => d.energias.includes(e)).length * 2 + (x.data.tema === d.tema ? 1 : 0),
+  }))
+  .sort((p, q) => q.puntos - p.puntos || q.x.data.fecha.getTime() - p.x.data.fecha.getTime())
+  .slice(0, 3)
+  .map((p) => p.x);
+
+const imagen = `${path}og.png`;
+const palabras = (a.body ?? '').split(/\s+/).filter(Boolean).length;
+const jsonLd = [
+  articuloSchema({
+    path,
+    titulo: d.titulo,
+    descripcion: d.descripcion,
+    publicado: fechaIso(d.fecha),
+    actualizado: fechaIso(actualizado),
+    imagen: absoluteUrl(imagen, Astro.site),
+    seccion: tema.nombre,
+    palabrasClave: d.palabrasClave,
+    palabras,
+    enCorto: d.enCorto,
+    preguntas: d.preguntas,
+    menciones: energias.map((e) => ({ nombre: e.nombre, path: `${PATHS.energias}${e.id}/` })),
+  }),
+];
+---
+
+<Layout
+  title={d.tituloSeo}
+  description={d.descripcion}
+  trail={[
+    { name: 'Blog', path: PATHS.blog },
+    { name: tema.nombre, path: rutaTema(d.tema) },
+    { name: d.titulo, path },
+  ]}
+  imagen={{ path: imagen, alt: `${d.titulo}. Blog de Vasija, ${tema.nombre.toLowerCase()}.` }}
+  articulo={{
+    publicado: fechaIso(d.fecha),
+    actualizado: fechaIso(actualizado),
+    seccion: tema.nombre,
+    etiquetas: d.palabrasClave,
+  }}
+  jsonLd={jsonLd}
+  casa
+>
+  <section class="c-papel b-cabeza">
+    <CabezaCasa />
+    <div class="b-col b-cabeza-in">
+      <nav class="b-miga" aria-label="Estás en">
+        <a href={url(PATHS.blog)}>Blog</a>
+        <span aria-hidden="true">/</span>
+        <a href={url(rutaTema(d.tema))}>{tema.nombre}</a>
+      </nav>
+      <h1 class="b-titulo">{d.titulo}</h1>
+      <p class="b-datos">
+        <time datetime={fechaIso(d.fecha)}>{fechaLarga(d.fecha)}</time>
+        <span>{minutos(a)} min de lectura</span>
+        {d.actualizado && (
+          <span>
+            Actualizado el <time datetime={fechaIso(d.actualizado)}>{fechaLarga(d.actualizado)}</time>
+          </span>
+        )}
+      </p>
+      <div class="b-encorto">
+        <h2 class="c-versalitas">En corto</h2>
+        <p>{d.enCorto}</p>
+      </div>
+    </div>
+  </section>
+
+  <article class="c-papel b-articulo">
+    <div class="b-col">
+      {indice.length > 2 && (
+        <nav class="b-indice" aria-label="En este artículo">
+          <h2 class="c-versalitas">En este artículo</h2>
+          <ol>
+            {indice.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+            <li>
+              <a href="#preguntas">Preguntas frecuentes</a>
+            </li>
+          </ol>
+        </nav>
+      )}
+      <div class="b-prosa">
+        <Content />
+      </div>
+
+      <section class="b-preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
+        <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
+        {d.preguntas.map((p) => (
+          <div class="b-pregunta">
+            <h3>{p.pregunta}</h3>
+            <p>{p.respuesta}</p>
+          </div>
+        ))}
+      </section>
+
+      {d.fuentes.length > 0 && (
+        <section class="b-fuentes" aria-labelledby="fuentes-titulo">
+          <h2 id="fuentes-titulo" class="c-versalitas">
+            Fuentes
+          </h2>
+          <ul>
+            {d.fuentes.map((f) => (
+              <li>
+                <a href={f.url} rel="noopener">
+                  {f.nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </article>
+
+  <section class="c-banda c-tinta b-practica" aria-labelledby="practica-titulo">
+    <div class="c-ancho c-dos">
+      <h2 id="practica-titulo" class="c-titulo">
+        Para llevarlo a la práctica.
+      </h2>
+      <div class="b-practica-texto">
+        {energias.length > 0 && (
+          <p class="c-parrafo">
+            En el Árbol de la Vida, esto se trabaja con{' '}
+            {energias.map((e, i) => (
+              <>
+                {i > 0 && (i === energias.length - 1 ? ' y ' : ', ')}
+                <a class="b-enlace-claro" href={url(`${PATHS.energias}${e.id}/`)}>
+                  {e.nombre}, {e.subtitulo.toLowerCase()}
+                </a>
+              </>
+            ))}
+            . En la app tiene su ejercicio y un compromiso con recordatorio.
+          </p>
+        )}
+        {energias.length === 0 && (
+          <p class="c-parrafo">En la app cada energía tiene un ejercicio y un compromiso con recordatorio.</p>
+        )}
+        <div class="c-fila">
+          <a class="c-boton" href={url(PATHS.test)}>
+            Hacer el test gratis
+          </a>
+          <a class="c-enlace" href={LINK_APP}>
+            Bajar la app
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {relacionados.length > 0 && (
+    <section class="c-banda c-papel" aria-labelledby="seguir-titulo">
+      <div class="c-ancho">
+        <h2 id="seguir-titulo" class="c-versalitas">
+          Para seguir leyendo
+        </h2>
+        <ul class="b-lista b-lista-tres">
+          {relacionados.map((x) => (
+            <li>
+              <a href={url(rutaArticulo(x))}>
+                <span class="b-lista-tema">{TEMA[x.data.tema].nombre}</span>
+                <span class="b-lista-titulo">{x.data.titulo}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Layout>

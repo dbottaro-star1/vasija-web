@@ -1,0 +1,68 @@
+---
+/** One page per topic that has articles. */
+import '../../../styles/casa.css';
+import '../../../styles/blog.css';
+import Lista from '../../../components/blog/Lista.astro';
+import Temas from '../../../components/blog/Temas.astro';
+import CabezaCasa from '../../../components/casa/CabezaCasa.astro';
+import { TEMA, articulos, fechaIso, rutaArticulo, rutaTema, type Articulo, type Tema } from '../../../datos/blog';
+import Layout from '../../../layouts/Layout.astro';
+import { blogSchema } from '../../../lib/schema';
+import { PATHS } from '../../../vasija';
+
+export async function getStaticPaths() {
+  const todos = await articulos();
+  return (Object.keys(TEMA) as Tema[])
+    .map((tema) => ({ tema, lista: todos.filter((a) => a.data.tema === tema) }))
+    .filter((t) => t.lista.length > 0)
+    .map((t) => ({ params: { tema: t.tema }, props: { tema: t.tema, lista: t.lista, todos } }));
+}
+
+interface Props {
+  tema: Tema;
+  lista: Articulo[];
+  todos: Articulo[];
+}
+const { tema, lista, todos } = Astro.props;
+const t = TEMA[tema];
+const path = rutaTema(tema);
+---
+
+<Layout
+  title={t.titulo}
+  description={t.descripcion}
+  trail={[
+    { name: 'Blog', path: PATHS.blog },
+    { name: t.nombre, path },
+  ]}
+  jsonLd={[
+    blogSchema({
+      path,
+      nombre: t.titulo,
+      descripcion: t.descripcion,
+      articulos: lista.map((a) => ({
+        titulo: a.data.titulo,
+        path: rutaArticulo(a),
+        publicado: fechaIso(a.data.fecha),
+      })),
+    }),
+  ]}
+  casa
+>
+  <section class="c-papel b-cabeza">
+    <CabezaCasa />
+    <div class="c-ancho b-cabeza-in">
+      <p class="c-versalitas">
+        <a href="/blog/">Blog</a>
+      </p>
+      <h1 class="c-titulo-grande">{t.nombre}</h1>
+      <p class="c-parrafo b-intro">{t.descripcion}</p>
+      <Temas articulos={todos} actual={tema} />
+    </div>
+  </section>
+  <section class="c-papel b-listado" aria-label={`Artículos de ${t.nombre.toLowerCase()}`}>
+    <div class="c-ancho">
+      <Lista articulos={lista} sinTema />
+    </div>
+  </section>
+</Layout>

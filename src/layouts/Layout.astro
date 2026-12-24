@@ -29,13 +29,27 @@ interface Props {
   noindex?: boolean;
   /** The home, the test and the energy pages: their own header (inside the first colour band) and footer. */
   casa?: boolean;
+  /** Social card of the page (site-relative path, 1200 by 630) and its alt. Default: /og.png. */
+  imagen?: { path: string; alt: string };
+  /** Blog articles (see Seo.astro). */
+  articulo?: { publicado: string; actualizado: string; seccion: string; etiquetas: string[] };
 }
 
-const { title, description, trail = [], nav, jsonLd = [], noindex = false, casa = false } = Astro.props;
+const {
+  title,
+  description,
+  trail = [],
+  nav,
+  jsonLd = [],
+  noindex = false,
+  casa = false,
+  imagen,
+  articulo,
+} = Astro.props;
 
 const path = stripBase(Astro.url.pathname);
-const ogImage = absoluteUrl('/og.png', Astro.site);
-const ogAlt = `${APP.fullName}. Con el método de ${APP.teacher}: un cuaderno para hacer, no para leer.`;
+const ogImage = absoluteUrl(imagen?.path ?? '/og.png', Astro.site);
+const ogAlt = imagen?.alt ?? `${APP.fullName}. Con el método de ${APP.teacher}: un cuaderno para hacer, no para leer.`;
 const crumbs: Crumb[] = [{ name: APP.name, path: PATHS.home }, ...trail];
 const graph: JsonLdNode[] = [sitewideSchema(), ...(trail.length ? [breadcrumbSchema(crumbs)] : []), ...jsonLd];
 
@@ -59,7 +73,16 @@ const copyright = `© ${new Date().getFullYear()} ${APP.publisher}, ${APP.publis
     <meta name="color-scheme" content="light" />
     <meta name="apple-itunes-app" content={`app-id=${TIENDAS.ios.appId}`} />
 
-    <Seo title={title} description={description} path={path} image={ogImage} imageAlt={ogAlt} noindex={noindex} />
+    <Seo
+      title={title}
+      description={description}
+      path={path}
+      image={ogImage}
+      imageAlt={ogAlt}
+      noindex={noindex}
+      articulo={articulo}
+    />
+    <link rel="alternate" type="application/rss+xml" title={`Blog de ${APP.name}`} href={url('/blog/rss.xml')} />
 
     <link rel="icon" href={url('/icono.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
