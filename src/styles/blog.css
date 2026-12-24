@@ -315,7 +315,6 @@
   justify-items: end;
   gap: 2px;
   font-size: 1.0625rem;
-  white-space: nowrap;
 }
 
 .b-lista-tres {
@@ -326,7 +325,7 @@
   grid-template-columns: minmax(0, 0.7fr) minmax(0, 2.6fr);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1023px) {
   .b-lista a,
   .b-lista-tres a {
     grid-template-columns: minmax(0, 1fr);
@@ -337,7 +336,9 @@
   .b-lista-datos {
     grid-column: 1;
     grid-row: auto;
-    justify-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
   }
 }
 
