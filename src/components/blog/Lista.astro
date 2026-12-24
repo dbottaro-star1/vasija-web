@@ -1,0 +1,28 @@
+---
+/** The list of articles on the blog index and on each topic page. */
+import { TEMA, fechaIso, fechaLarga, minutos, rutaArticulo, type Articulo } from '../../datos/blog';
+import { url } from '../../lib/url';
+
+interface Props {
+  articulos: Articulo[];
+  /** Topic pages already say the topic: hide it on each item. */
+  sinTema?: boolean;
+}
+const { articulos, sinTema = false } = Astro.props;
+---
+
+<ol class="b-lista">
+  {articulos.map((a) => (
+    <li>
+      <a href={url(rutaArticulo(a))}>
+        {!sinTema && <span class="b-lista-tema">{TEMA[a.data.tema].nombre}</span>}
+        <span class="b-lista-titulo">{a.data.titulo}</span>
+        <span class="b-lista-bajada">{a.data.descripcion}</span>
+        <span class="b-lista-datos">
+          <time datetime={fechaIso(a.data.fecha)}>{fechaLarga(a.data.fecha)}</time>
+          <span>{minutos(a)} min de lectura</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ol>

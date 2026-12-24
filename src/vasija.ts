@@ -61,6 +61,8 @@ export const PATHS = {
   landing: '/descargar/',
   test: '/test/',
   energias: '/energias/',
+  /** Weekly articles (src/content/blog/, guide in docs/blog.md). */
+  blog: '/blog/',
   privacy: '/privacidad/',
   /** Terms of use: Apple asks for them to sell the assistant's subscriptions. */
   terms: '/terminos/',

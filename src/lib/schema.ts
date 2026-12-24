@@ -66,3 +66,88 @@ export function breadcrumbSchema(crumbs: Crumb[]): JsonLdNode {
     })),
   };
 }
+
+/** A blog article: BlogPosting with its FAQPage, both tied to the page and the publisher. */
+export function articuloSchema(a: {
+  path: string;
+  titulo: string;
+  descripcion: string;
+  publicado: string;
+  actualizado: string;
+  imagen: string;
+  seccion: string;
+  palabrasClave: string[];
+  palabras: number;
+  enCorto: string;
+  preguntas: { pregunta: string; respuesta: string }[];
+  menciones: { nombre: string; path: string }[];
+}): JsonLdNode {
+  const url = canonicalUrl(a.path);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${url}#articulo`,
+        mainEntityOfPage: url,
+        url,
+        headline: a.titulo,
+        description: a.descripcion,
+        abstract: a.enCorto,
+        datePublished: a.publicado,
+        dateModified: a.actualizado,
+        inLanguage: 'es',
+        image: { '@type': 'ImageObject', url: a.imagen, width: 1200, height: 630 },
+        articleSection: a.seccion,
+        keywords: a.palabrasClave.join(', '),
+        wordCount: a.palabras,
+        author: { '@type': 'Organization', name: APP.name, url: `${PROD_ORIGIN}/` },
+        publisher: { '@id': PUBLISHER_ID },
+        isPartOf: { '@id': `${PROD_ORIGIN}/#blog` },
+        about: a.menciones.map((m) => ({ '@type': 'Thing', name: m.nombre, url: canonicalUrl(m.path) })),
+        // The two blocks an answer engine or a voice assistant should read first.
+        speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.b-encorto'] },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#preguntas`,
+        mainEntity: a.preguntas.map((p) => ({
+          '@type': 'Question',
+          name: p.pregunta,
+          acceptedAnswer: { '@type': 'Answer', text: p.respuesta },
+        })),
+      },
+    ],
+  };
+}
+
+/** The blog index and the topic pages: a Blog (or a collection) with its list of articles. */
+export function blogSchema(a: {
+  path: string;
+  nombre: string;
+  descripcion: string;
+  articulos: { titulo: string; path: string; publicado: string }[];
+}): JsonLdNode {
+  const url = canonicalUrl(a.path);
+  const esBlog = a.path === '/blog/';
+  return {
+    '@context': 'https://schema.org',
+    '@type': esBlog ? 'Blog' : 'CollectionPage',
+    '@id': esBlog ? `${PROD_ORIGIN}/#blog` : `${url}#tema`,
+    url,
+    name: a.nombre,
+    description: a.descripcion,
+    inLanguage: 'es',
+    publisher: { '@id': PUBLISHER_ID },
+    ...(esBlog ? {} : { isPartOf: { '@id': `${PROD_ORIGIN}/#blog` } }),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: a.articulos.map((x, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: canonicalUrl(x.path),
+        name: x.titulo,
+      })),
+    },
+  };
+}
