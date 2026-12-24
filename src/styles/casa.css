@@ -1375,7 +1375,9 @@ button.c-enlace[data-pausa] {
   gap: 0 28px;
 }
 .c-pie-datos a {
-  line-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-underline-offset: 5px;
 }
 .c-pie-vaso {
