@@ -275,7 +275,7 @@ button.c-enlace[data-pausa] {
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .c-nav {
     display: none;
   }
