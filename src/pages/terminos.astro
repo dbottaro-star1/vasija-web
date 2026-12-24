@@ -1,0 +1,183 @@
+---
+/**
+ * Terms of use. Text approved by Dani on 24 Dec 2026 (Claude chat, project "App Kabbala / Vasija"), with the three
+ * monthly plans of the assistant (Semilla, Rama, Árbol). Apple asks for this page to sell subscriptions; the app links
+ * it from the plans sheet. Plain HTML: it opens without JavaScript, as the store reviewers read it.
+ * If the plans, prices or quotas change, update this page, `claude/planes-asistente.md` and the app at the same time.
+ */
+import Layout from '../layouts/Layout.astro';
+import { APP, PATHS } from '../vasija';
+import { url } from '../lib/url';
+
+const title = `Términos de uso de la app ${APP.name}`;
+const description =
+  'Las reglas para usar Vasija: qué es gratis, los planes del asistente con IA, cómo se cobran, se renuevan y se cancelan, y qué podés esperar de la app.';
+const mail = `mailto:${APP.email}`;
+---
+
+<Layout title={title} description={description} trail={[{ name: 'Términos', path: PATHS.terms }]}>
+  <article class="k-envoltura k-doc">
+    <header class="k-doc-cabeza">
+      <p class="k-etiqueta">Términos</p>
+      <h1>Términos de uso de Vasija</h1>
+      <p class="k-doc-actualizado">Última actualización: 24 de diciembre de 2026.</p>
+      <p class="k-doc-lede">
+        Estos términos explican las reglas para usar la app Vasija y la plataforma Mi Vasija. Al crear tu cuenta o usar
+        Vasija, los aceptás. Si no estás de acuerdo, no uses la app.
+      </p>
+    </header>
+
+    <div class="k-doc-cuerpo">
+      <p>
+        <strong>Quiénes somos.</strong> Vasija la publica DELBUENO S.A.S., con domicilio en Brenda 5793, Montevideo,
+        Uruguay. Los contenidos parten del trabajo del maestro Kevin Jakter. Para cualquier consulta, escribinos a{' '}
+        <a href={mail}>hola@vasija.app</a>.
+      </p>
+
+      <p>
+        <strong>Qué es Vasija.</strong> Vasija es una app de crecimiento personal inspirada en las enseñanzas de la
+        Kabbalah. Te propone autodiagnósticos, ejercicios, compromisos y un diario para que trabajes en vos a tu ritmo.
+        No hace falta tener ninguna creencia previa.
+      </p>
+
+      <p>
+        <strong>Vasija no es terapia ni atención médica.</strong> Los contenidos y el asistente son herramientas de
+        reflexión. No son un diagnóstico ni un tratamiento, y no reemplazan a un psicólogo, a un médico ni a otro
+        profesional de la salud. Si estás pasando por un momento difícil o pensás en hacerte daño, llamá al número de
+        emergencias de tu país o pedile a alguien de confianza que esté con vos. También podés buscar una línea de ayuda
+        de tu país en <a href="https://findahelpline.com/es-419">findahelpline.com</a>.
+      </p>
+
+      <p>
+        <strong>Tu cuenta.</strong> Para usar Vasija entrás con tu mail y un código que te mandamos. Cuidá el acceso a
+        ese mail, porque quien entre a él puede entrar a tu cuenta. Podés borrar tu cuenta cuando quieras desde la app
+        (Perfil → Borrar mi cuenta) o en <a href={url(PATHS.deleteAccount)}>vasija.app/borrar-cuenta</a>.
+        <strong>Borrar tu cuenta no cancela una suscripción paga:</strong> eso se hace aparte, en la App Store o en
+        Google Play (más abajo te contamos cómo).
+      </p>
+
+      <p>
+        <strong>Edad.</strong> Vasija no está pensada para menores de 13 años. Si tenés entre 13 y 18 años, usala con el
+        permiso de tus padres o de un adulto responsable. Las compras las hace el titular de la cuenta de la tienda.
+      </p>
+
+      <p>
+        <strong>Lo que es gratis.</strong> El recorrido por las energías, los autodiagnósticos, los ejercicios, los
+        compromisos, el diario y los audios son gratis. El asistente con inteligencia artificial (Preguntale a Vasija)
+        también se puede usar gratis, hasta 10 preguntas por semana. Cada pregunta gratis vuelve a estar disponible 7
+        días después de hacerla.
+      </p>
+
+      <p>
+        <strong>Los planes pagos del asistente.</strong> Si querés hacerle más preguntas al asistente, podés suscribirte
+        a uno de estos planes:
+      </p>
+      <ul>
+        <li>
+          <strong>Semilla:</strong> 200 preguntas al mes, US$8,99 al mes.
+        </li>
+        <li>
+          <strong>Rama:</strong> 400 preguntas al mes, US$14,99 al mes.
+        </li>
+        <li>
+          <strong>Árbol:</strong> 700 preguntas al mes, US$24,99 al mes.
+        </li>
+      </ul>
+      <p>
+        El precio final en tu moneda, con los impuestos que correspondan, es el que te muestra la tienda antes de
+        confirmar la compra. Las preguntas de tu plan se renuevan cada mes, el mismo día en que se renueva tu
+        suscripción. Las que no usás en el mes no se acumulan. Si cambiás de plan, empezás con las preguntas del plan
+        nuevo.
+      </p>
+
+      <p>
+        <strong>Cómo se cobran y se renuevan.</strong> Las suscripciones se cobran a través de tu cuenta de Apple (App
+        Store) o de Google (Google Play), no las cobra Vasija. Se renuevan solas cada mes al mismo precio, salvo que las
+        canceles <strong>al menos 24 horas antes</strong> de que termine el período. La tienda te cobra la renovación en
+        las 24 horas previas a esa fecha. Podés pasarte de un plan a otro cuando quieras, y la tienda ajusta el cobro
+        según sus reglas.
+      </p>
+
+      <p>
+        <strong>Cómo cancelar.</strong>
+      </p>
+      <ul>
+        <li>En iPhone: Ajustes → tu nombre → Suscripciones → Vasija.</li>
+        <li>En Android: Google Play → tu perfil → Pagos y suscripciones → Suscripciones → Vasija.</li>
+      </ul>
+      <p>
+        Al cancelar, el plan sigue activo hasta el final del período que ya pagaste. Después volvés a las 10 preguntas
+        gratis por semana, y tu recorrido y tu diario quedan como estaban.
+      </p>
+
+      <p>
+        <strong>Reembolsos.</strong> Los reembolsos los decide la tienda donde compraste, con sus propias reglas. Podés
+        pedirlo en <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> (Apple) o en la sección de
+        pedidos de Google Play. Nada de esto limita los derechos que te da la Ley 17.250 de Defensa del Consumidor de
+        Uruguay.
+      </p>
+
+      <p>
+        <strong>Cambios en los planes y los precios.</strong> Podemos cambiar los planes, los precios o la cantidad de
+        preguntas gratis. Si sube el precio de tu suscripción, te avisamos antes y la tienda te pide confirmación cuando
+        sus reglas lo exigen. Si no estás de acuerdo, podés cancelarla.
+      </p>
+
+      <p>
+        <strong>El asistente con inteligencia artificial.</strong> Las respuestas las genera Claude, un modelo de
+        inteligencia artificial de la empresa Anthropic, a partir del contenido de Vasija y de lo que vos elijas
+        compartir. Es una inteligencia artificial: puede equivocarse, dar información incompleta o no entender bien lo
+        que le preguntás. Usá tu propio criterio con lo que te responda y no tomes decisiones importantes de salud,
+        dinero o legales solo con eso. Si el asistente detecta señales de riesgo en lo que escribís, te va a mostrar
+        recursos de ayuda. Cómo tratamos tus datos en el asistente está explicado en la{' '}
+        <a href={url(PATHS.privacy)}>política de privacidad</a>.
+      </p>
+
+      <p>
+        <strong>Uso aceptable.</strong> Vasija es para tu uso personal. No podés:
+      </p>
+      <ul>
+        <li>usarla para dañar, acosar o engañar a otras personas;</li>
+        <li>intentar acceder a cuentas o datos que no son tuyos;</li>
+        <li>saltearte los límites del asistente o usarlo de forma automatizada;</li>
+        <li>copiar, revender o redistribuir los contenidos de la app.</li>
+      </ul>
+      <p>Si alguien no cumple estas reglas, podemos suspender o cerrar su cuenta.</p>
+
+      <p>
+        <strong>Los contenidos.</strong> Los textos, audios, ejercicios, ilustraciones, el diseño y la marca Vasija
+        están protegidos por derechos de autor y pertenecen a sus autores, entre ellos Kevin Jakter y DELBUENO S.A.S.
+        Podés usarlos dentro de la app para tu crecimiento personal. Lo que escribís en tu diario y en tus respuestas es
+        tuyo.
+      </p>
+
+      <p>
+        <strong>Disponibilidad.</strong> Hacemos lo posible para que Vasija funcione siempre, pero puede haber cortes,
+        errores o tareas de mantenimiento. Podemos cambiar, mejorar o dejar de ofrecer funciones. Si algún día cerramos
+        Vasija, te avisamos con tiempo para que puedas descargar lo que quieras guardar.
+      </p>
+
+      <p>
+        <strong>Responsabilidad.</strong> Vasija se ofrece tal como es. Dentro de lo que permite la ley, DELBUENO S.A.S.
+        no se hace responsable por las decisiones que tomes a partir de los contenidos o de las respuestas del
+        asistente, ni por daños indirectos que surjan del uso de la app. Nada de esto limita los derechos que te da la
+        ley uruguaya como consumidor.
+      </p>
+
+      <p>
+        <strong>Cambios en estos términos.</strong> Si cambiamos algo importante, lo avisamos en la app y actualizamos
+        la fecha de arriba. Si seguís usando Vasija después del cambio, quiere decir que aceptás los nuevos términos.
+      </p>
+
+      <p>
+        <strong>Ley y jurisdicción.</strong> Estos términos se rigen por las leyes de la República Oriental del Uruguay.
+        Cualquier conflicto se resuelve ante los tribunales de Montevideo, sin perjuicio de los derechos que te
+        correspondan como consumidor.
+      </p>
+
+      <p>
+        <strong>Contacto.</strong> <a href={mail}>hola@vasija.app</a>
+      </p>
+    </div>
+  </article>
+</Layout>
