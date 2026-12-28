@@ -91,10 +91,10 @@ Formato: `- [x] AAAA-MM-DD tema: pregunta (slug)` para los hechos, `- [ ] tema: 
 - [x] 2026-12-24 profesional: ¿Qué es el síndrome del impostor? (sindrome-del-impostor)
 - [x] 2026-12-24 desarrollo-personal: ¿Cómo encontrar tu propósito? (como-encontrar-tu-proposito)
 - [x] 2026-12-24 espiritual: ¿Cómo escuchar tu intuición? (como-escuchar-tu-intuicion)
+- [x] 2026-12-28 kabbalah: ¿Qué es Maljut y cómo se relaciona con el dinero y el cuerpo? (que-es-maljut)
 
 ### Pendientes
 
-- [ ] kabbalah: ¿Qué es Maljut y cómo se relaciona con el dinero y el cuerpo?
 - [ ] emocional: ¿Cómo dejar de depender de la aprobación de los demás? (Yesod)
 - [ ] profesional: ¿Cómo recuperar el foco en el trabajo cuando todo es urgente? (Gevurá, Biná)
 - [ ] desarrollo-personal: ¿Cómo empezar un hábito y sostenerlo sin rachas ni culpa? (Gevurá)
